@@ -2,6 +2,12 @@
 
 Una instrucción puede respetar la sintaxis de Pascal y aun así asignar texto a una variable entera. El analizador detecta ese tipo de error antes de ejecutar el programa. Para hacerlo, consulta una tabla de símbolos que registra el tipo de cada identificador y el ámbito en el que se declaró.
 
+![Editor de código Pascal](capturas/vista.png)
+
+## Demostración en Render
+
+Crea un servicio web desde este repositorio y selecciona Docker. El contenedor sirve la aplicación con Apache en el puerto 80.
+
 ## Prueba con un programa de ejemplo
 
 Inicia el servidor de PHP 8 desde la raíz del proyecto con `php -S 127.0.0.1:8000`. Abre [el editor](http://127.0.0.1:8000/) y prueba el ejemplo de [conversión de tipos](examples/correctos/01_PromocionTipos.pas). Después compara el resultado con el de [una variable sin declarar](examples/incorrectos/07_ErrorNoDeclarada.pas).
