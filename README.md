@@ -63,7 +63,7 @@ La tabla de símbolos contiene los siguientes campos para cada identificador:
 
 ### Operaciones aritméticas
 
-| Operación          | int ↔ int | int ↔ real | real ↔ real |
+| Operación          | int y int | int y real | real y real |
 | ------------------- | ---------- | ----------- | ------------ |
 | `+`, `-`, `*` | → integer | → real     | → real      |
 | `/`               | → real    | → real     | → real      |
@@ -71,7 +71,7 @@ La tabla de símbolos contiene los siguientes campos para cada identificador:
 
 ### Operaciones relacionales
 
-| Operación                                  | int ↔ int | int ↔ real | real ↔ real | bool ↔ bool |
+| Operación                                  | int y int | int y real | real y real | bool y bool |
 | ------------------------------------------- | ---------- | ----------- | ------------ | ------------ |
 | `=`, `<>`, `<`, `>`, `<=`, `>=` | → boolean | → boolean  | → boolean   | → boolean   |
 
