@@ -2,11 +2,13 @@
 
 Una instrucción puede respetar la sintaxis de Pascal y aun así asignar texto a una variable entera. El analizador detecta ese tipo de error antes de ejecutar el programa. Para hacerlo, consulta una tabla de símbolos que registra el tipo de cada identificador y el ámbito en el que se declaró.
 
-![Editor de código Pascal](capturas/vista.png)
+[Analizar un programa en Pascal](https://analizador-semantico-de-pascal.onrender.com/)
 
-## Demostración en Render
+[![Editor de código Pascal](capturas/vista.png)](https://analizador-semantico-de-pascal.onrender.com/)
 
-Crea un servicio web desde este repositorio y selecciona Docker. El contenedor sirve la aplicación con Apache en el puerto 80.
+## Disponibilidad de la demo
+
+La primera carga puede tardar cerca de un minuto si el servicio ha estado inactivo.
 
 ## Prueba con un programa de ejemplo
 
