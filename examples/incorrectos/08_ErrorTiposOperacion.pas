@@ -1,5 +1,5 @@
 program ErroresOperacionales;
-{ ❌ Error: Choque fatal tratando de resolver operaciones incompatibles algebraicamente }
+{ Error: Choque fatal tratando de resolver operaciones incompatibles algebraicamente }
 var
   x: integer;
   y: string;

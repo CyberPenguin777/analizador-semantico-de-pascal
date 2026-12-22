@@ -79,7 +79,7 @@ function runAnalysis(string $source): array {
     <!-- ═══ PANEL DE ENTRADA DE CÓDIGO ═══ -->
     <section class="panel" id="input-panel">
         <div class="panel-title">
-            <span class="icon">💻</span>
+
             Código fuente Pascal
         </div>
 
@@ -109,11 +109,11 @@ function runAnalysis(string $source): array {
             <div class="btn-group">
                 <button type="submit" class="btn btn-primary" id="btn-analyze">
                     <span class="spinner"></span>
-                    <span class="btn-text">🚀 Analizar</span>
+                    <span class="btn-text">Analizar</span>
                 </button>
 
                 <label class="btn btn-file" for="file-upload">
-                    📂 Abrir archivo .pas
+                    Abrir archivo .pas
                 </label>
                 <input type="file" 
                        name="pascal_file" 
@@ -122,7 +122,7 @@ function runAnalysis(string $source): array {
                        accept=".pas,.txt,.p">
 
                 <button type="button" class="btn btn-secondary" id="btn-clear">
-                    🗑️ Limpiar
+                    Limpiar
                 </button>
             </div>
 
@@ -130,13 +130,13 @@ function runAnalysis(string $source): array {
             <div style="margin-top: 16px;">
                 <span style="font-size: 0.85rem; color: rgba(176,124,255,0.6);">Ejemplos rápidos:</span>
                 <div class="example-buttons">
-                    <button type="button" class="btn-example" onclick="loadExample('valid')">✅ Programa válido</button>
-                    <button type="button" class="btn-example" onclick="loadExample('undeclared')">❌ Variable no declarada</button>
-                    <button type="button" class="btn-example" onclick="loadExample('type_error')">❌ Error de tipos</button>
-                    <button type="button" class="btn-example" onclick="loadExample('redeclare')">❌ Redeclaración</button>
-                    <button type="button" class="btn-example" onclick="loadExample('ambiguity')">❌ Ambigüedad</button>
-                    <button type="button" class="btn-example" onclick="loadExample('for_error')">❌ FOR protegido</button>
-                    <button type="button" class="btn-example" onclick="loadExample('complex')">✅ Programa complejo</button>
+                    <button type="button" class="btn-example" onclick="loadExample('valid')">Programa válido</button>
+                    <button type="button" class="btn-example" onclick="loadExample('undeclared')">Variable no declarada</button>
+                    <button type="button" class="btn-example" onclick="loadExample('type_error')">Error de tipos</button>
+                    <button type="button" class="btn-example" onclick="loadExample('redeclare')">Redeclaración</button>
+                    <button type="button" class="btn-example" onclick="loadExample('ambiguity')">Ambigüedad</button>
+                    <button type="button" class="btn-example" onclick="loadExample('for_error')">FOR protegido</button>
+                    <button type="button" class="btn-example" onclick="loadExample('complex')">Programa complejo</button>
                 </div>
             </div>
         </form>
@@ -146,7 +146,7 @@ function runAnalysis(string $source): array {
     <!-- ═══ INFORMACIÓN DEL ANÁLISIS ═══ -->
     <section class="panel" id="info-panel">
         <div class="panel-title">
-            <span class="icon">📊</span>
+
             Resumen del análisis
         </div>
         <div style="display: flex; gap: 24px; flex-wrap: wrap;">
@@ -171,7 +171,7 @@ function runAnalysis(string $source): array {
         <!-- Panel: Tabla de Símbolos -->
         <section class="panel" id="symbols-panel">
             <div class="panel-title">
-                <span class="icon">📋</span>
+
                 Tabla de símbolos
             </div>
 
@@ -212,7 +212,7 @@ function runAnalysis(string $source): array {
             </div>
             <?php else: ?>
             <div class="empty-state">
-                <div class="empty-icon">📭</div>
+                <div class="empty-icon"></div>
                 <p>No se encontraron símbolos declarados.</p>
             </div>
             <?php endif; ?>
@@ -221,14 +221,14 @@ function runAnalysis(string $source): array {
         <!-- Panel: Errores Semánticos -->
         <section class="panel" id="errors-panel">
             <div class="panel-title">
-                <span class="icon"><?= $results['hasErrors'] ? '🚨' : ($results['errorCount'] > 0 ? '⚠️' : '✅') ?></span>
+                <span class="icon"><?= $results['hasErrors'] ? 'Error' : ($results['errorCount'] > 0 ? 'Aviso' : 'OK') ?></span>
                 <?= $results['hasErrors'] ? 'Errores detectados' : ($results['errorCount'] > 0 ? 'Advertencias detectadas' : 'Resultado del análisis') ?>
             </div>
 
             <?php if ($results['errorCount'] === 0): ?>
                 <!-- Compilación exitosa -->
                 <div class="success-message">
-                    <span class="success-icon">✅</span>
+
                     <div>
                         <strong>Compilación exitosa</strong><br>
                         <span style="font-size: 0.9rem; opacity: 0.8;">
@@ -251,7 +251,7 @@ function runAnalysis(string $source): array {
                 </ul>
             <?php else: ?>
                 <div class="success-message">
-                    <span class="success-icon">✅</span>
+
                     <div><strong>Sin errores semánticos</strong></div>
                 </div>
             <?php endif; ?>

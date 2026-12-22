@@ -1,5 +1,5 @@
 program ForProtegido;
-{ ❌ Error: Intentar modificar el iterador protegido de un bucle FOR }
+{ Error: Intentar modificar el iterador protegido de un bucle FOR }
 var
   i: integer;
   total: integer;

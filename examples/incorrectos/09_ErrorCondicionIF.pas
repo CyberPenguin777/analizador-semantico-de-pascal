@@ -1,5 +1,5 @@
 program FalloCondicionIF;
-{ ❌ Error: if requiere condicional logica o booleana, no int }
+{ Error: if requiere condicional logica o booleana, no int }
 var
   nivel: integer;
 begin

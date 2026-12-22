@@ -1,5 +1,5 @@
 program ArrayInvalido;
-{ ❌ Error: Usar expresiones no enteras como clave de búsqueda en matrices }
+{ Error: Usar expresiones no enteras como clave de búsqueda en matrices }
 var
   datos: array[1..10] of integer;
   clave: string;

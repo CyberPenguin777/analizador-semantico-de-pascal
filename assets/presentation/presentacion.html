@@ -408,7 +408,7 @@
         <div class="panel">
             <div class="row align-items-center h-100">
                 <div class="col-lg-7">
-                    <h2>1. ¿Qué es el análisis semántico? 🌳</h2>
+                    <h2>1. ¿Qué es el análisis semántico?</h2>
                     <p class="mt-3 fs-5">
                         Incluso un código perfectamente escrito puede estar lleno de errores lógicos que la estructura
                         (gramática) no detectará.
@@ -419,15 +419,15 @@
                         <h4 class="text-white">Analogía de lenguaje común:</h4>
                         <p class="fs-5 mb-1"><span class="text-success">"La casa se comió al pájaro azul."</span></p>
                         <p class="mb-0">
-                            <strong>Sintaxis:</strong> ✅ Sujeto + Verbo + Predicado (perfectamente gramatical).<br>
-                            <strong>Semántica:</strong> ❌ Ilógico total. Una casa no puede comerse algo. Carece de
+                            <strong>Sintaxis:</strong> Sujeto + Verbo + Predicado (perfectamente gramatical).<br>
+                            <strong>Semántica:</strong> Ilógico total. Una casa no puede comerse algo. Carece de
                             sentido semántico.
                         </p>
                     </div>
                 </div>
                 <div class="col-lg-5 text-center">
                     <div class="schema-box border-info">
-                        <div style="font-size: 3rem;">📖 vs 🧠</div>
+                        <div style="font-size: 3rem;">vs</div>
                         <h4 class="text-info mt-3">Concepto teórico</h4>
                         <p class="fs-4 mt-3">
                             <span class="text-white">"Mientras el sintáctico valida la <strong
@@ -446,7 +446,7 @@
         <div class="panel">
             <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <h2 class="mb-4">2. Tabla de símbolos 🧾</h2>
+                    <h2 class="mb-4">2. Tabla de símbolos</h2>
                     <p class="fs-5">
                         El compilador necesita "recordar" a todos los actores involucrados. Esto se logra mediante la
                         <strong>Tabla de símbolos</strong>.
@@ -481,7 +481,7 @@
     <!-- 4. OPERACIONES DE LA TABLA -->
     <section class="slide">
         <div class="panel text-center">
-            <h2>Operaciones básicas en la tabla ⚙️</h2>
+            <h2>Operaciones básicas en la tabla</h2>
             <p class="fs-4 text-sec mb-5">El funcionamiento interno de nuestro "directorio" depende de 2 acciones.</p>
 
             <div class="row justify-content-center gap-4">
@@ -492,7 +492,7 @@
                         <hr class="border-secondary">
                         <p class="text-start mb-0">
                             Cuando leemos <code class="inline">var x: int;</code> guardamos a X.<br><br>
-                            ⚠️ <strong>Punto crítico:</strong> Evita <em>Duplicados</em>. Falla si intentas registrar a
+                            <strong>Punto crítico:</strong> Evita <em>Duplicados</em>. Falla si intentas registrar a
                             alguien en un lugar (scope) donde ya existe otro con exactamente el mismo ID.
                         </p>
                     </div>
@@ -504,7 +504,7 @@
                         <hr class="border-secondary">
                         <p class="text-start mb-0">
                             Cuando leemos <code class="inline">y := x + 1;</code> buscamos a X y a Y.<br><br>
-                            ⚠️ <strong>Punto crítico:</strong> Previene <em>variables no declaradas</em>. Si intentamos
+                            <strong>Punto crítico:</strong> Previene <em>variables no declaradas</em>. Si intentamos
                             llamar a alguien que no está insertado en el directorio, se dispara el error.
                         </p>
                     </div>
@@ -516,7 +516,7 @@
     <!-- 5. SCOPE Y NAME RESOLUTION -->
     <section class="slide">
         <div class="panel">
-            <h2 class="text-center mb-4">3. Scope y Name Resolution 🧬</h2>
+            <h2 class="text-center mb-4">3. Scope y Name Resolution</h2>
             <div class="row align-items-center mt-3">
                 <div class="col-lg-6">
                     <h4 class="text-info">Analogía del hotel</h4>
@@ -554,10 +554,10 @@
     <!-- 6. TYPE CHECKING -->
     <section class="slide">
         <div class="panel">
-            <h2 class="text-center mb-4">4. Comprobación de tipos 🔌</h2>
+            <h2 class="text-center mb-4">4. Comprobación de tipos</h2>
             <div class="row align-items-center">
                 <div class="col-md-5 text-center">
-                    <div style="font-size: 5rem; margin-bottom: 1rem;">🔀 🔌</div>
+                    <div style="font-size: 5rem; margin-bottom: 1rem;"></div>
                     <div class="p-3 bg-dark rounded border border-secondary text-start mx-auto"
                         style="max-width:350px;">
                         <h5 class="text-highlight">Analogía tecnológica:</h5>
@@ -591,7 +591,7 @@
     <!-- 7. INFERENCIA Y REGLAS -->
     <section class="slide">
         <div class="panel align-items-center text-center">
-            <h2>5. Inferencia de tipos y sentencias WF 🧮</h2>
+            <h2>5. Inferencia de tipos y sentencias WF</h2>
             <p class="fs-5 text-sec mb-4">¿Cómo sabe el compilador si una suma es válida?</p>
 
             <div class="schema-box border-warning bg-dark p-4 mx-auto" style="max-width: 80%;">
@@ -608,10 +608,10 @@
                     <strong>Analogía:</strong> Puedes vaciar el contenido de una botella de 1 Litro en un termo de 2
                     litros (seguro), pero no al revés porque se desbordaría.<br><br>
                     En la teoría de compiladores esto tiene reglas estrictas implementadas en nuestro simulador:<br>
-                    ✅ <strong>Promoción segura (widening):</strong> Asignar de <code>integer → real</code>. Un entero
+                    <strong>Promoción segura (widening):</strong> Asignar de <code>integer → real</code>. Un entero
                     original ("1 litro") cabe perfectamente en la memoria de un real. Pascal lo acepta y promociona
                     silenciosamente (ejemplo: <code>50</code> se vuelve <code>50.0</code>).<br>
-                    ❌ <strong>Reducción peligrosa (narrowing):</strong> Asignar de <code>real → integer</code> está
+                    <strong>Reducción peligrosa (narrowing):</strong> Asignar de <code>real → integer</code> está
                     <strong>prohibido</strong>. El bloque semántico rechaza la operación porque el lenguaje no puede
                     tomar la decisión ambigua de qué hacer con los decimales perdidos <em>(¿truncar? ¿redondear?)</em>.
                 </p>
@@ -622,7 +622,7 @@
     <!-- 8. DEFENSA TÉCNICA -->
     <section class="slide">
         <div class="panel text-center">
-            <h2>Nuestra implementación ⚙️</h2>
+            <h2>Nuestra implementación</h2>
             <p class="fs-5 text-sec mb-4">¿Cómo transpolamos toda esta teoría a nuestra herramienta web?</p>
 
             <div class="row mt-4 justify-content-center">
@@ -658,7 +658,7 @@
     <!-- 9. PRUEBA 1 -->
     <section class="slide">
         <div class="panel">
-            <h2>🔍 Caso 1: Variables no declaradas y duplicadas</h2>
+            <h2>Caso 1: Variables no declaradas y duplicadas</h2>
             <p class="fs-5">El chequeo principal de llamadas a objetos en el aire o repeticiones ilegales de identidad.
             </p>
 
@@ -674,7 +674,7 @@ begin
   x := 50; // ERROR: La variable 'x' no está declarada.
 end.</code></pre>
             </div>
-            <p class="text-warning mt-3">👉 <strong>Explicación:</strong> <code>insert(a)</code> falla porque ya
+            <p class="text-warning mt-3"><strong>Explicación:</strong> <code>insert(a)</code> falla porque ya
                 existía. Al final, <code>lookup(x)</code> arroja fatal frame porque el registro de "X" jamás existió ni
                 local ni globalmente.</p>
         </div>
@@ -683,7 +683,7 @@ end.</code></pre>
     <!-- 10. PRUEBA 2 -->
     <section class="slide">
         <div class="panel">
-            <h2>🔍 Caso 2: Type checking y promoción de tipos</h2>
+            <h2>Caso 2: Type checking y promoción de tipos</h2>
             <p class="fs-5">Diferenciación entre el "cable HDMI y el USB", y cómo funciona el "termo más grande".</p>
 
             <div class="code-container mt-3">
@@ -703,7 +703,7 @@ begin
   precio := clave_num; // ÉXITO: Integer promovido a Real con seguridad.
 end.</code></pre>
             </div>
-            <p class="text-success mt-3">👉 <strong>Explicación:</strong> Nuestra herramienta aprueba
+            <p class="text-success mt-3"><strong>Explicación:</strong> Nuestra herramienta aprueba
                 <code>precio := clave_num</code> validando las reglas matemáticas de inferencia de subtipos esperadas
                 por la teoría.
             </p>
@@ -713,7 +713,7 @@ end.</code></pre>
     <!-- 11. PRUEBA 3 -->
     <section class="slide">
         <div class="panel">
-            <h2>🔍 Caso 3: Scope resolution (Ambigüedad y Shadowing)</h2>
+            <h2>Caso 3: Scope resolution (Ambigüedad y Shadowing)</h2>
             <p class="fs-5">Analicemos cómo detecta las variables globales "sombreadas" por locales.</p>
 
             <div class="code-container mt-3">
@@ -733,10 +733,10 @@ begin
   salud := 100; 
 end.</code></pre>
             </div>
-            <p class="text-danger mt-3">👉 <strong>Explicación:</strong> Nuestro analizador es <strong>muy
-                    estricto</strong>. Lanza errores de ❌ <strong>Ambigüedad por shadowing</strong> y ❌
+            <p class="text-danger mt-3"><strong>Explicación:</strong> Nuestro analizador es <strong>muy
+                    estricto</strong>. Lanza errores de <strong>Ambigüedad por shadowing</strong> y
                 <strong>Ambigüedad de tipo</strong> para evitar confusiones de contexto. Además, dispara advertencias
-                (⚠️) al notar que estas variables son instanciadas pero nunca leídas.
+                () al notar que estas variables son instanciadas pero nunca leídas.
             </p>
         </div>
     </section>
@@ -744,7 +744,7 @@ end.</code></pre>
     <!-- 12. PRUEBA 4 -->
     <section class="slide">
         <div class="panel">
-            <h2>🔍 Caso 4: control semántico de ciclos</h2>
+            <h2>Caso 4: control semántico de ciclos</h2>
             <p class="fs-5">Detección de manipulación indebida o bucles potencialmente infinitos.</p>
 
             <div class="code-container mt-3">
@@ -761,7 +761,7 @@ begin
   end;
 end.</code></pre>
             </div>
-            <p class="text-danger mt-3">👉 <strong>Explicación:</strong> en Pascal estándar, está prohibido alterar la
+            <p class="text-danger mt-3"><strong>Explicación:</strong> en Pascal estándar, está prohibido alterar la
                 variable de control dentro del propio <code>for</code>. Nuestra herramienta inyecta la variable
                 "iterador" en una mini lista negra de "solo lectura" (Read-Only) hasta el <code>end</code> del bucle, y
                 detecta cuando el usuario quiere escribirle.</p>
@@ -771,10 +771,10 @@ end.</code></pre>
     <!-- 13. ANÁLISIS CRÍTICO -->
     <section class="slide">
         <div class="panel">
-            <h2 class="text-center">Análisis crítico de resultados 📊</h2>
+            <h2 class="text-center">Análisis crítico de resultados</h2>
             <div class="row mt-4">
                 <div class="col-md-6 px-4">
-                    <h4 class="text-success mb-3">✅ Éxitos alcanzados</h4>
+                    <h4 class="text-success mb-3">Éxitos alcanzados</h4>
                     <ul class="fs-5">
                         <li><strong class="text-white">Robustez lógica:</strong> Los checks detienen la hibridación,
                             evitan bucles extraños del for y preveen crashes lógicos pre-ejecución.</li>
@@ -786,7 +786,7 @@ end.</code></pre>
                     </ul>
                 </div>
                 <div class="col-md-6 px-4 border-start border-secondary">
-                    <h4 class="text-danger mb-3">⚠️ Oportunidades (limitaciones)</h4>
+                    <h4 class="text-danger mb-3">Oportunidades (limitaciones)</h4>
                     <ul class="fs-5">
                         <li><strong class="text-white">Ausencia de LR/AST:</strong> Debido a depender de búsquedas
                             iterativas vía expresiones regulares, sentencias exageradamente concatenadas o en formatos
@@ -803,7 +803,7 @@ end.</code></pre>
     <!-- 14. TRABAJO COLABORATIVO Y ÉTICA IA -->
     <section class="slide">
         <div class="panel">
-            <h2 class="text-center mb-4">Trabajo colaborativo y uso de I.A. 🤝🤖</h2>
+            <h2 class="text-center mb-4">Trabajo colaborativo y uso de I.A.</h2>
 
             <div class="row g-3 text-start mb-4">
                 <div class="col-md-3">

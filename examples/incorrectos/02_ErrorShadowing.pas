@@ -1,5 +1,5 @@
 program ErrorAmbiguedad;
-{ ❌ Error: Shadowing, las variables se llaman igual pero difieren en su tipo base }
+{ Error: Shadowing, las variables se llaman igual pero difieren en su tipo base }
 var
   token: integer;
 

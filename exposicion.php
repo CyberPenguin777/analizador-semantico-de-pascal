@@ -111,7 +111,7 @@ function toggleFullScreen() {
             container.webkitRequestFullscreen();
         }
         btnText.innerText = "Salir del modo pantalla completa";
-        btnIcon.innerText = "✖";
+        btnIcon.innerText = "×";
     } else {
         // Ejecutar salida de Fullscreen local
         if (document.exitFullscreen) {

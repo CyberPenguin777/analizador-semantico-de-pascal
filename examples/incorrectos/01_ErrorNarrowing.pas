@@ -1,5 +1,5 @@
 program ErrorNarrowing;
-{ ❌ Error: Fallo al asignar número REAL a variable genérica INTEGER }
+{ Error: Fallo al asignar número REAL a variable genérica INTEGER }
 var
   edad: integer;
   peso: real;

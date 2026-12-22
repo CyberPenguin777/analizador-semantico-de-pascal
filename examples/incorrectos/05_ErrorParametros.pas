@@ -1,5 +1,5 @@
 program ErrorMisMatchParams;
-{ ❌ Error: Argumentos ingresados en el orden incorrecto al subprograma }
+{ Error: Argumentos ingresados en el orden incorrecto al subprograma }
 var
   resultado: string;
 

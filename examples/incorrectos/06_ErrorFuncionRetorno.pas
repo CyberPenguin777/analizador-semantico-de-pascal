@@ -1,5 +1,5 @@
 program ErrorReturn;
-{ ❌ Error: Salir de la función sin asignar resultado al identificador original }
+{ Error: Salir de la función sin asignar resultado al identificador original }
 var
   calculo: integer;
 

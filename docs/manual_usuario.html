@@ -217,8 +217,8 @@
 VAR iterador: INTEGER;
     flag: BOOLEAN;
 BEGIN
-  iterador := 3.1416; { ❌ Error: Asignando Real a Entero }
-  flag := iterador + 5; { ❌ Error: Operación aritmética no compatible con Boolean }
+  iterador := 3.1416; { Error: Asignando Real a Entero }
+  flag := iterador + 5; { Error: Operación aritmética no compatible con Boolean }
 END.</pre>
     <p><strong>Explicación:</strong> Pascal es fuertemente tipado. No permite asignar decimales a enteros sin conversión
         explícita (Trunc/Round) ni mezclar aritméticas en tipos lógicos.</p>
@@ -249,12 +249,12 @@ END;
 FUNCTION CalculaVentas: INTEGER;
 BEGIN
   x := 10;
-  { ❌ Error: Función termina sin devolver valor }
+  { Error: Función termina sin devolver valor }
 END;
 
 BEGIN
-  MiProc(10, 20); { ❌ Error: El parámetro 2 esperaba BOOLEAN, se obtuvo INTEGER }
-  CalculaVentas;  { ⚠️ Warning: Valor de retorno ignorado }
+  MiProc(10, 20); { Error: El parámetro 2 esperaba BOOLEAN, se obtuvo INTEGER }
+  CalculaVentas;  { Warning: Valor de retorno ignorado }
 END.</pre>
     <p><strong>Explicación:</strong> El analizador verifica individualmente cada argumento enviado a un subprograma.
         Además, asegura que las funciones siempre asignen su valor de retorno a sí mismas y que quien las llama
@@ -266,7 +266,7 @@ VAR Arr: ARRAY[1..10] OF INTEGER;
     Indice: STRING;
 BEGIN
   Indice := 'Cinco';
-  Arr[Indice] := 100; { ❌ Error: El índice debe ser INTEGER }
+  Arr[Indice] := 100; { Error: El índice debe ser INTEGER }
 END.</pre>
     <p><strong>Explicación:</strong> No basta con que una variable sea un arreglo; cualquier expresión utilizada entre
         corchetes <code>[]</code> será evaluada para garantizar que matemáticamente resulte en un número entero.</p>

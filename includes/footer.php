@@ -7,6 +7,6 @@
 <?php endif; ?>
 
 <footer class="footer">
-    Desarrollado por el equipo Penguin <span class="emoji">🐧</span><br>
+    Desarrollado por el equipo Penguin <br>
     &copy; Copyright <?= date('Y') ?>
 </footer>

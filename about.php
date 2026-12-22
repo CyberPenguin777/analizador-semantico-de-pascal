@@ -14,7 +14,7 @@
     <?php include 'includes/header.php'; ?>
 
     <section class="panel" style="animation: fadeIn 0.4s ease-out; text-align: center;">
-        <h2 style="color: var(--purple-pale); margin-bottom: 20px;">Equipo Penguin 🐧</h2>
+        <h2 style="color: var(--purple-pale); margin-bottom: 20px;">Equipo Penguin</h2>
         <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto; line-height: 1.8;">
             Somos estudiantes del <strong>Instituto Tecnológico Superior de Valladolid</strong>.<br>
             Este proyecto fue desarrollado para la asignatura de <em>Lenguajes y Autómatas II</em>.

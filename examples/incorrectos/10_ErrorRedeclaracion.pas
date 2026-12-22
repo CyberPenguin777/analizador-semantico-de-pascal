@@ -1,5 +1,5 @@
 program Redeclaraciones;
-{ ❌ Error: Las redeclaraciones son tratadas como un asalto a la tabla de símbolos }
+{ Error: Las redeclaraciones son tratadas como un asalto a la tabla de símbolos }
 var
   clave_secreta: string;
   activado: boolean;
