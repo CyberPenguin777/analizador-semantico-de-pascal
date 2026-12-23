@@ -15,7 +15,7 @@
     <?php include 'includes/header.php'; ?>
 
     <section class="panel">
-        <div class="manual-content">
+        <button type="button" class="print-hide" onclick="window.print()">Imprimir o guardar como PDF</button>
             <?php 
             // Cargar contenido del body del HTML generado anteriormente
             $content = file_get_contents(__DIR__ . '/docs/manual_usuario.html');
@@ -27,12 +27,9 @@
                 echo "<p>Error cargando el manual. Verifique que exista docs/manual_usuario.html</p>";
             }
             ?>
-        </div>
     </section>
 
     <?php include 'includes/footer.php'; ?>
-
-</div>
 
 </body>
 </html>

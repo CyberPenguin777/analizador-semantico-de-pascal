@@ -6,6 +6,31 @@
   --surface: #1d242c;
   --ink: #eef2f6;
   --code: #11171d;
+  --page: #161c23;
+  --button: #28323d;
+  --hover: #374656;
+  --stroke: #465361;
+  --on-accent: #102721;
+  --action-hover: #a8efdd;
+  --source: #dfe9f3;
+  --error: #ffaca3;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --accent: #086854;
+  --ink: #192735;
+  --surface: #fff;
+  --line: #ccd6dd;
+  --muted: #506172;
+  --code: #f4f7f9;
+  --page: #f1f4f6;
+  --button: #f3f6f8;
+  --hover: #e1e9ed;
+  --stroke: #acbbc6;
+  --on-accent: #ffffff;
+  --action-hover: #055442;
+  --source: #203141;
+  --error: #ad2c20;
 }
 * {
   box-sizing: border-box;
@@ -13,7 +38,7 @@
 body {
   margin: auto;
   width: min(1240px, 94%);
-  background: #161c23;
+  background: var(--page);
   color: var(--ink);
   font:
     15px/1.55 system-ui,
@@ -48,15 +73,15 @@ button,
   font: inherit;
   font-size: 14px;
   color: inherit;
-  background: #28323d;
-  border: 1px solid #465361;
+  background: var(--button);
+  border: 1px solid var(--stroke);
   border-radius: 5px;
   padding: 7px 14px;
   cursor: pointer;
 }
 button:hover,
 .btn:hover {
-  background: #374656;
+  background: var(--hover);
 }
 button:disabled {
   opacity: 0.5;
@@ -85,12 +110,12 @@ button:disabled {
 }
 .btn-primary {
   background: var(--accent);
-  color: #102721;
+  color: var(--on-accent);
   font-weight: 650;
   border-color: var(--accent);
 }
 .btn-primary:hover {
-  background: #a8efdd;
+  background: var(--action-hover);
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -110,7 +135,7 @@ button:disabled {
 textarea,
 pre {
   background: var(--code);
-  color: #dfe9f3;
+  color: var(--source);
   font:
     15px/22px "Liberation Mono",
     monospace;
@@ -247,7 +272,7 @@ textarea::placeholder {
   padding: 0;
 }
 .error-msg {
-  color: #ffaca3;
+  color: var(--error);
   overflow-wrap: anywhere;
 }
 .error-meta {
@@ -296,5 +321,94 @@ textarea::placeholder {
   }
   #info-panel .panel-title {
     width: 100%;
+  }
+}
+
+#theme-toggle {
+  min-width: 120px;
+}
+.manual-content {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.manual-content h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+.manual-content h2 {
+  margin-top: 1.6em;
+  font-size: 21px;
+}
+.manual-content h3 {
+  font-size: 17px;
+}
+.manual-content code {
+  font-family: "Liberation Mono", monospace;
+  font-size: 0.95em;
+}
+.manual-content a {
+  text-decoration: underline;
+}
+@page {
+  size: A4;
+  margin: 18mm 20mm;
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  header,
+  footer,
+  .print-hide,
+  body > a {
+    display: none;
+  }
+  body,
+  .manual-content,
+  .manual-content .panel,
+  body > .panel,
+  .manual-content pre {
+    background: white;
+    color: #172532;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    overflow: visible;
+    border: none;
+    font:
+      11pt/1.45 Arial,
+      sans-serif;
+  }
+  .manual-content pre {
+    padding: 10px 14px;
+    background: #f0f4f6;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+  .manual-content a {
+    color: #086854;
+  }
+  .manual-content h1 {
+    font-size: 21pt;
+  }
+  .manual-content h2 {
+    font-size: 15pt;
+    margin: 16pt 0 6pt;
+  }
+  .manual-content h3 {
+    font-size: 12pt;
+    margin: 12pt 0 4pt;
+  }
+  .manual-content p {
+    margin: 6pt 0;
+  }
+  .manual-content section + section {
+    break-before: page;
+  }
+  .manual-content section > :first-child {
+    margin-top: 0;
+  }
+  .manual-content.active {
+    display: block !important;
   }
 }

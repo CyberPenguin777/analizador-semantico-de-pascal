@@ -14,6 +14,7 @@
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <script src="../theme.js"></script>
     <style>
         :root {
             --bg-deep: #11171d;
@@ -26,6 +27,23 @@
             --code-bg: #11171d;
             --border-color: #465361;
             --success-color: #52b788;
+        }
+
+        :root[data-theme="light"] {
+            --bg-deep: #f1f4f6;
+            --bg-base: #e6edf0;
+            --bg-panel: #fff;
+            --accent: #086854;
+            --highlight: #904900;
+            --text-main: #192735;
+            --text-sec: #364857;
+            --code-bg: #f1f4f6;
+            --border-color: #b4c3cb;
+            --success-color: #086854;
+            --bs-white-rgb: 25, 39, 53;
+            --bs-dark-rgb: 232, 239, 243;
+            --bs-warning-rgb: 144, 73, 0;
+            --bs-info-rgb: 0, 90, 130;
         }
 
         body {
@@ -45,7 +63,7 @@
             font-weight: 800;
             letter-spacing: -0.02em;
             margin-bottom: 0.75rem;
-            color: #fff;
+            color: var(--text-main);
         }
 
         h1 {
@@ -96,7 +114,7 @@
         }
 
         strong {
-            color: #fff;
+            color: var(--text-main);
             font-weight: 700;
         }
 
@@ -138,7 +156,7 @@
             display: flex;
             gap: 1.5rem;
             z-index: 100;
-            background: #222c36;
+            background: var(--bg-panel);
             padding: 0.8rem 2rem;
             border-radius: 6px;
             border: 1px solid var(--accent);
@@ -155,12 +173,12 @@
         }
 
         .nav-btn:hover {
-            color: #fff;
+            color: var(--text-main);
             transform: scale(1.2);
         }
 
         .page-indicator {
-            color: #fff;
+            color: var(--text-main);
             align-self: center;
             font-weight: bold;
             font-family: 'JetBrains Mono';
@@ -173,7 +191,7 @@
             background: transparent;
             border: none;
             border-bottom: 2px solid var(--accent);
-            color: #fff;
+            color: var(--text-main);
             width: 40px;
             text-align: center;
             font-weight: bold;
@@ -186,11 +204,11 @@
         }
 
         .schema-box {
-            background: #222c36;
+            background: var(--bg-panel);
             border: 2px solid var(--accent);
             padding: 1.5rem;
             border-radius: 0.9rem;
-            color: #fff;
+            color: var(--text-main);
             text-align: center;
             height: 100%;
         }
@@ -202,7 +220,7 @@
         }
 
         code.inline {
-            background: #222c36;
+            background: var(--bg-panel);
             padding: 2px 6px;
             border-radius: 4px;
             font-family: 'JetBrains Mono';
@@ -221,7 +239,7 @@
 
         .code-container pre {
             margin: 0;
-            color: #cedae3;
+            color: var(--text-sec);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.95rem;
             white-space: pre-wrap;
@@ -305,7 +323,7 @@
                         El análisis semántico es el "detective" que valida que todo tenga sentido y respete las reglas.
                     </p>
                     <div class="mt-4 p-3 rounded"
-                        style="background: #222c36;">
+                        style="background: var(--bg-panel);">
                         <h4 class="text-white">Analogía de lenguaje común:</h4>
                         <p class="fs-5 mb-1"><span class="text-success">"La casa se comió al pájaro azul."</span></p>
                         <p class="mb-0">
@@ -341,7 +359,7 @@
                         El compilador necesita "recordar" a todos los actores involucrados. Esto se logra mediante la
                         <strong>Tabla de símbolos</strong>.
                     </p>
-                    <div class="p-4 border border-secondary rounded mt-3" style="background: #222c36;">
+                    <div class="p-4 border border-secondary rounded mt-3" style="background: var(--bg-panel);">
                         <h4 class="text-accent">Analogía: el directorio telefónico</h4>
                         <p class="mb-0">
                             Si el código dice <code class="inline">escribir(edad);</code>, el compilador debe ir a su
@@ -488,7 +506,7 @@
                 <h4 class="text-warning">Inference rules (lógica matemática abstracta)</h4>
                 <p class="fs-5">Se formula mediante: <code>⊢ e : T</code> (la expresión 'e' devuelve un tipo 'T').</p>
                 <div class="my-3 text-white fs-5 font-monospace border-bottom border-top border-secondary py-2"
-                    style="background:#000;">
+                    style="background:var(--code-bg);">
                     Si <code>⊢ e1: integer</code> &nbsp;y&nbsp; <code>⊢ e2: integer</code> &nbsp;=&gt;&nbsp;
                     <code>⊢ e1 + e2 : integer</code>
                 </div>
@@ -697,7 +715,7 @@ end.</code></pre>
 
             <div class="row g-3 text-start mb-4">
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: #222c36;">
+                    <div class="p-3 border rounded h-100" style="background: var(--bg-panel);">
                         <h5 class="text-highlight mb-1">Pedro Cauich Pat</h5>
                         <p class="small text-white">Núcleo central. Construcción y codificación en PHP del ámbito de
                             variables, validación de inferencias de tipo seguras y estructura de la Tabla de
@@ -705,7 +723,7 @@ end.</code></pre>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: #222c36;">
+                    <div class="p-3 border rounded h-100" style="background: var(--bg-panel);">
                         <h5 class="text-info mb-1">Brenda Chan Xooc</h5>
                         <p class="small text-white">FrontEnd. Diseño UI del simulador y panel de reporte
                             semántico. Responsabilidad total de la compatibilidad asíncrona web y presentación visual.
@@ -713,14 +731,14 @@ end.</code></pre>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: #222c36;">
+                    <div class="p-3 border rounded h-100" style="background: var(--bg-panel);">
                         <h5 class="text-accent mb-1">Danneshe Corona Noh</h5>
                         <p class="small text-white">Calidad y pruebas. Desarrollo de batería de
                             ejemplos de choque y casos límite para detectar errores en la lógica de control.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: #222c36;">
+                    <div class="p-3 border rounded h-100" style="background: var(--bg-panel);">
                         <h5 class="text-success mb-1">Reyna Estrella Dzul</h5>
                         <p class="small text-white">Documentación y presentación. Consolidación de información en el
                             manual de usuario web, validación del contenido con la rúbrica y formato expositivo.</p>
@@ -729,7 +747,7 @@ end.</code></pre>
             </div>
 
             <div class="p-3 rounded border border-warning text-center mx-auto"
-                style="background: #222c36; max-width: 90%;">
+                style="background: var(--bg-panel); max-width: 90%;">
                 <h4 class="text-warning mb-2">Uso ético de la inteligencia artificial</h4>
                 <p class="fs-6 mb-0 text-white">Hemos empleado esquemas conversacionales IA exclusivamente como
                     asistencia de <em>pair-programming</em> enfocada en el depurado de expresiones regulares en PHP.
@@ -787,7 +805,7 @@ end.</code></pre>
             navigator.clipboard.writeText(text).then(() => {
                 const ogText = btn.innerText;
                 btn.innerText = "Copiado!";
-                btn.style.background = "#fff";
+                btn.style.background = "var(--text-main)";
                 btn.style.color = "var(--bg-deep)";
                 setTimeout(() => {
                     btn.innerText = ogText;

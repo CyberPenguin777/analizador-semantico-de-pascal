@@ -1,277 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Manual de usuario - Analizador Pascal</title>
-    <style>
-        body {
-            font-family: 'Calibri', 'Arial', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        h1 {
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-            text-align: center;
-        }
-
-        h2 {
-            color: #2980b9;
-            margin-top: 30px;
-            border-bottom: 1px solid #eee;
-        }
-
-        h3 {
-            color: #16a085;
-            margin-top: 20px;
-        }
-
-        code {
-            background-color: #f8f9fa;
-            padding: 2px 4px;
-            border-radius: 4px;
-            font-family: 'Consolas', monospace;
-            color: #c7254e;
-        }
-
-        pre {
-            background-color: #f4f4f4;
-            padding: 15px;
-            overflow-x: auto;
-            font-family: 'Consolas', monospace;
-            font-size: 0.9em;
-        }
-
-        .note {
-            background-color: #e8f6f3;
-            padding: 15px;
-            margin: 20px 0;
-        }
-
-        .error-example {
-            background-color: #fdeaea;
-            padding: 15px;
-            margin: 20px 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-
-        th,
-        td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #3498db;
-            color: white;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-
-        .header-info {
-            text-align: center;
-            margin-bottom: 40px;
-            color: #7f8c8d;
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual del analizador semántico de Pascal</title>
+    <script src="../assets/theme.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-
 <body>
+<article class="manual-content">
+<section>
+    <h1>Manual del analizador semántico de Pascal</h1>
+    <p>Una asignación puede estar bien escrita y aun así ser inválida. Por ejemplo, si una variable representa la cantidad de artículos de una compra y se declara como <code>integer</code>, no admite un valor como <code>2.5</code>.</p>
 
-    <div class="header-info">
-        <h1>Manual de usuario</h1>
-        <h2>Analizador semántico para Pascal</h2>
-        <p><strong>Asignatura:</strong> Lenguajes y Autómatas II<br>
-            <strong>Versión:</strong> 1.0.0
-        </p>
-    </div>
+    <h2>Analizar un programa</h2>
+    <p>Pega el código en el editor y pulsa <strong>Analizar</strong>. Si ya guardaste el programa, usa <strong>Abrir archivo .pas</strong>. El análisis comienza al elegir el archivo.</p>
+    <p>Los ejemplos debajo del editor sustituyen el texto actual. Guarda una copia de tu trabajo antes de probarlos.</p>
+    <pre><code>program Compra;
+var
+  precio, cantidad, total: integer;
+begin
+  precio := 25;
+  cantidad := 4;
+  total := precio * cantidad + 10;
+  writeln(total);
+end.</code></pre>
+    <p>En la línea 7, el programa suma un cargo fijo de 10 al importe de la compra. Cambia el signo <code>+</code> por <code>-</code> y repite el análisis. Ambas expresiones producen un entero, aunque solo la primera cobra el cargo. El analizador comprueba la compatibilidad de los tipos. Para verificar el importe hay que ejecutar el programa por separado.</p>
 
-    <div class="note">
-        <strong>Descarga de código fuente:</strong>
-        Para ejecutar este proyecto en su propio servidor local o inspeccionar el código, puede descargar el proyecto
-        completo desde nuestro repositorio oficial en GitHub:
-        <a href="https://github.com/20pedro01/Analizador-sem-ntico-de-Pascal"
-            target="_blank">https://github.com/20pedro01/Analizador-sem-ntico-de-Pascal</a><br>
-    </div>
+    <h2>Leer la tabla de símbolos</h2>
+    <p>La tabla registra los nombres declarados en el programa. Busca <code>total</code>. Su declaración está en la línea 3, pero recibe su primer valor en la línea 7. Esa diferencia explica por qué <strong>Línea</strong> e <strong>Inicializado</strong> aportan datos distintos.</p>
+    <p>El <strong>ámbito</strong> indica en qué parte del programa se reconoce un nombre. En este ejemplo, las variables son globales. Una variable declarada dentro de un procedimiento es local y deja de estar disponible fuera de él.</p>
+    <p>El resumen también cuenta los <em>tokens</em>, las unidades que reconoce el analizador al leer el código. Por ejemplo, <code>:=</code> cuenta como una sola unidad aunque se escriba con dos caracteres.</p>
+</section>
 
-    <h2>1. Introducción</h2>
-    <p>
-        Este software es una herramienta diseñada para verificar la corrección semántica de programas escritos en
-        lenguaje Pascal. Su objetivo principal es ir más allá de la revisión sintáctica básica, asegurando que
-        el código tenga sentido lógico y cumpla con las reglas de tipado estricto del lenguaje.
-    </p>
-    <p>El sistema valida de forma exhaustiva:</p>
-    <ul>
-        <li><strong>Compatibilidad de tipos de datos estricta:</strong> Evita asignaciones inválidas, controla
-            operaciones aritméticas, relacionales y lógicas, prohibiendo el <em>narrowing</em> automático (ejemplo de
-            Real a
-            Integer).</li>
-        <li><strong>Declaración e inicialización:</strong> Verifica que las variables existan antes de usarse y advierte
-            si se leen sin valor inicial.</li>
-        <li><strong>Alcance (scope) y ambigüedad:</strong> Soporta múltiples niveles de anidamiento, detectando
-            colisiones de nombres (shadowing) y ambigüedades de tipo entre scopes.</li>
-        <li><strong>Control de ciclo FOR:</strong> Protege la variable iteradora contra modificaciones internas y exige
-            que sea de tipo ordinal.</li>
-        <li><strong>Subprogramas (funciones y procedimientos):</strong> Exige la asignación obligatoria de valores de
-            retorno, prohíbe ignorar llamadas a funciones y valida estrictamente la cantidad y los tipos de parámetros
-            enviados.</li>
-        <li><strong>Arreglos (arrays):</strong> Evalúa matemáticamente las expresiones de los índices, exigiendo siempre
-            resultados enteros.</li>
-    </ul>
+<section>
+    <h2>Corregir un diagnóstico</h2>
+    <p>Empieza por el primer mensaje. Si falta una declaración, cada uso posterior del mismo nombre puede generar otro aviso. Corrige la causa y vuelve a pulsar <strong>Analizar</strong> antes de modificar las demás líneas.</p>
 
-    <h2>2. Requisitos del sistema</h2>
-    <ul>
-        <li><strong>Sistema operativo:</strong> Windows, Linux o macOS.</li>
-        <li><strong>Lenguaje base:</strong> PHP 8.0 o superior.</li>
-        <li><strong>Navegador:</strong> Chrome, Firefox, Safari o Edge.</li>
-    </ul>
+    <h3>Una variable sin declarar</h3>
+    <p>Cambia <code>cantidad</code> por <code>cantida</code> únicamente en la línea 7. Al analizar el programa, el nombre abreviado no aparece en la tabla. Corrige la escritura en esa línea. Declarar otra variable dejaría dos nombres para el mismo dato.</p>
 
-    <h2>3. Guía de uso (interfaz web)</h2>
+    <h3>Un valor de otro tipo</h3>
+    <p>Prueba <code>cantidad := 2.5;</code> en la línea 6. Si la tienda vende piezas completas, corresponde corregir la cantidad. Si vende por peso, conviene usar <code>real</code> tanto para la cantidad como para el total, ya que el producto puede tener decimales.</p>
 
-    <h3>Paso 1: Abrir la aplicación</h3>
-    <ol>
-        <li>Navegue a la carpeta del proyecto.</li>
-        <li>Ejecute el servidor local con el comando:
-            <code>php -S localhost:XXXX </code>(sustituya las XXXX por la dirección real de su servidor, ejemplo 8080).
-        </li>
-        <li>Abra su navegador en
-            <code>http://localhost:XXXX </code>
-            (sustituya las XXXX por la dirección real de su servidor).
-        </li>
-    </ol>
+    <h3>Nombres que coinciden</h3>
+    <p>En el ejemplo <strong>Ambigüedad</strong>, la variable <code>x</code> se declara primero como <code>integer</code> y después como <code>string</code> en el mismo ámbito. Si ambas declaraciones corresponden al mismo dato, conserva la declaración que corresponde a su uso. Si son datos distintos, asigna un nombre a cada uno.</p>
 
-    <h3>Paso 2: Cargar o escribir código</h3>
-    <p>Escriba el código en el editor o seleccione <strong>Abrir archivo .pas</strong>.</p>
-    <p>Para probar el analizador, elija un ejemplo debajo del editor. Compare los resultados de
-        <strong>Programa válido</strong> y <strong>Variable no declarada</strong>.</p>
+    <h3>Arreglos y llamadas</h3>
+    <p>En <code>precios[i]</code>, el índice <code>i</code> debe ser entero. Si el mensaje se refiere a una llamada, compara cada argumento con el parámetro que ocupa la misma posición en la declaración. Por ejemplo, <code>20</code> es un entero y no sirve como argumento de tipo <code>boolean</code>.</p>
+    <p>Cuando una función debe devolver un valor, comprueba que su cuerpo asigne el resultado al nombre de la función.</p>
 
-
-
-    <h3>Paso 3: Analizar</h3>
-    <p>Haga clic en el botón <strong>Analizar</strong>. El sistema procesará el texto léxicamente,
-        sintácticamente y semánticamente.</p>
-
-    <h2>4. Interpretación de resultados</h2>
-
-    <h3>Escenario A: Compilación exitosa</h3>
-    <p>Si el código es correcto, verá un mensaje verde de éxito y la <strong>Tabla de símbolos</strong> generada.</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Nombre</th>
-                <th>Tipo</th>
-                <th>Scope</th>
-                <th>Categoría</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>x</td>
-                <td>Integer</td>
-                <td>Global</td>
-                <td>Variable</td>
-            </tr>
-            <tr>
-                <td>Pi</td>
-                <td>Real</td>
-                <td>Global</td>
-                <td>Constante</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>Escenario B: Errores semánticos</h3>
-    <p>Si hay errores, se mostrará una lista detallada indicando la línea y la causa.</p>
-
-    <div class="error-example">
-        <strong>Ejemplo de error:</strong><br>
-        <em>[Línea 4] Incompatibilidad de tipos: no se puede asignar 'string' a variable 'count' de tipo 'integer'.</em>
-    </div>
-
-    <h3>Caso 1: Error de tipado estructural (narrowing y operadores)</h3>
-    <pre>
-VAR iterador: INTEGER;
-    flag: BOOLEAN;
-BEGIN
-  iterador := 3.1416; { Error: Asignando Real a Entero }
-  flag := iterador + 5; { Error: Operación aritmética no compatible con Boolean }
-END.</pre>
-    <p><strong>Explicación:</strong> Pascal es fuertemente tipado. No permite asignar decimales a enteros sin conversión
-        explícita (Trunc/Round) ni mezclar aritméticas en tipos lógicos.</p>
-
-    <h3>Caso 2: Error de ambigüedad (shadowing)</h3>
-    <pre>
-VAR varLocal: INTEGER;
-
-PROCEDURE Test;
-VAR varLocal: BOOLEAN;
-BEGIN
-  varLocal := TRUE; 
-END;
-BEGIN
-  varLocal := 10;
-END.</pre>
-    <p><strong>Explicación:</strong> Aunque es sintácticamente válido redifinir una variable en un scope local, el
-        analizador lo marca como un error crítico de <strong>Ambigüedad de tipo</strong> porque <code>varLocal</code> es
-        entero a nivel global pero booleano a nivel local, siendo una alta fuente de bugs.</p>
-
-    <h3>Caso 3: Verificación estricta de subprogramas</h3>
-    <pre>
-PROCEDURE MiProc(x: INTEGER; y: BOOLEAN);
-BEGIN
-  x := x + 1;
-END;
-
-FUNCTION CalculaVentas: INTEGER;
-BEGIN
-  x := 10;
-  { Error: Función termina sin devolver valor }
-END;
-
-BEGIN
-  MiProc(10, 20); { Error: El parámetro 2 esperaba BOOLEAN, se obtuvo INTEGER }
-  CalculaVentas;  { Warning: Valor de retorno ignorado }
-END.</pre>
-    <p><strong>Explicación:</strong> El analizador verifica individualmente cada argumento enviado a un subprograma.
-        Además, asegura que las funciones siempre asignen su valor de retorno a sí mismas y que quien las llama
-        realmente utilice dicho resultado.</p>
-
-    <h3>Caso 4: Acceso a arreglos</h3>
-    <pre>
-VAR Arr: ARRAY[1..10] OF INTEGER;
-    Indice: STRING;
-BEGIN
-  Indice := 'Cinco';
-  Arr[Indice] := 100; { Error: El índice debe ser INTEGER }
-END.</pre>
-    <p><strong>Explicación:</strong> No basta con que una variable sea un arreglo; cualquier expresión utilizada entre
-        corchetes <code>[]</code> será evaluada para garantizar que matemáticamente resulte en un número entero.</p>
-
-
-    <h2>6. Solución de problemas</h2>
-    <p><strong>P: ¿El analizador se queda en blanco?</strong><br>
-        R: Asegúrese de que su código PHP tenga permisos de ejecución y que no haya errores de sintaxis en el archivo
-        <code>index.php</code>.
-    </p>
-
-    <p><strong>P: ¿Por qué marca error en la última línea?</strong><br>
-        R: Verifique que el programa termina con <code>END.</code> (con punto final).</p>
-
+    <h2>Uso local</h2>
+    <p>Con PHP 8 instalado, abre una terminal en la raíz del <a href="https://github.com/CyberPenguin777/analizador-semantico-de-pascal">repositorio del analizador</a> y ejecuta <code>php -S 127.0.0.1:8000</code>. Abre <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a> en el navegador.</p>
+</section>
+</article>
 </body>
-
 </html>

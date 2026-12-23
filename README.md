@@ -6,6 +6,8 @@ Una instrucción puede respetar la sintaxis de Pascal y aun así asignar texto a
 
 [![Editor de código Pascal](capturas/vista.png)](https://analizador-semantico-de-pascal.onrender.com/)
 
+[Ver el ejemplo en modo claro](capturas/modo-claro.png)
+
 ## Disponibilidad de la demo
 
 La primera carga puede tardar cerca de un minuto si el servicio ha estado inactivo.
