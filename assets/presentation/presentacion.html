@@ -297,17 +297,17 @@ end.</pre>
       <p>El equipo utilizó un asistente de programación para revisar expresiones regulares en PHP.</p>
     </section>
     <nav aria-label="Diapositivas">
-      <button id="prev">Anterior</button>
-      <button id="index" aria-haspopup="dialog" aria-controls="picker"></button>
-      <button id="next">Siguiente</button>
+      <button id="prev" aria-label="Diapositiva anterior">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M21 2 3 12l18 10Z"/></svg>
+      </button>
+      <label>
+        <input id="slideInput" type="text" inputmode="numeric" enterkeyhint="go" maxlength="2" aria-label="Ir a la diapositiva" />
+        / <span id="totalSlides"></span>
+      </label>
+      <button id="next" aria-label="Diapositiva siguiente">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M3 2 21 12 3 22Z"/></svg>
+      </button>
     </nav>
-    <dialog id="picker" aria-labelledby="picker-title">
-      <form method="dialog">
-        <strong id="picker-title">Ir a la diapositiva</strong>
-        <button>Cerrar</button>
-      </form>
-      <div id="topics"></div>
-    </dialog>
     <script>
       for (const block of document.querySelectorAll("pre")) {
         const lines = block.textContent.split("\n");
@@ -328,38 +328,31 @@ end.</pre>
         });
       }
       const slides = document.querySelectorAll(".slide");
-      const trigger = document.querySelector("#index");
-      const picker = document.querySelector("#picker");
-      const topics = document.querySelector("#topics");
-      slides.forEach((slide, index) => {
-        const item = document.createElement("button");
-        item.textContent = (index + 1) + ". " + slide.querySelector("h1, h2").textContent.trim();
-        item.onclick = () => {
-          show(index);
-          picker.close();
-        };
-        topics.append(item);
-      });
-      trigger.onclick = () => {
-        picker.showModal();
-        topics.children[current].focus();
-      };
+      const input = document.querySelector("#slideInput");
+      input.value = 1;
+      document.querySelector("#totalSlides").textContent = slides.length;
       let current = 0;
       function show(index) {
         slides[current].classList.remove("active");
         current = (index + slides.length) % slides.length;
         slides[current].classList.add("active");
         slides[current].scrollTop = 0;
-        trigger.textContent = current + 1 + " de " + slides.length;
-        trigger.setAttribute("aria-label", "Diapositiva " + trigger.textContent + ". Abrir índice");
-        for (const item of topics.children) item.removeAttribute("aria-current");
-        topics.children[current].setAttribute("aria-current", "page");
+        input.value = current + 1;
       }
       document.querySelector("#prev").onclick = () => show(current - 1);
       document.querySelector("#next").onclick = () => show(current + 1);
-      show(0);
+      input.onfocus = input.onclick = () => input.select();
+      input.onblur = () => {
+        const page = Number(input.value);
+        if (Number.isInteger(page) && page >= 1 && page <= slides.length) show(page - 1);
+        else input.value = current + 1;
+      };
+      input.onkeydown = (event) => {
+        if (event.key === "Escape") input.value = current + 1;
+        if (event.key === "Enter" || event.key === "Escape") input.blur();
+      };
       document.addEventListener("keydown", (event) => {
-        if (picker.open) return;
+        if (event.target === input) return;
         if (event.key === "ArrowRight") show(current + 1);
         if (event.key === "ArrowLeft") show(current - 1);
       });
