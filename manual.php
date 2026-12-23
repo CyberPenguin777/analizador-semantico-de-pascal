@@ -9,45 +9,6 @@
 <head>
     <title>Manual de usuario - Analizador Pascal</title>
     <?php include 'includes/head.php'; ?>
-    <style>
-        .manual-content {
-            background: rgba(255, 255, 255, 0.95);
-            color: #333;
-            padding: 40px;
-            border-radius: var(--radius);
-            font-family: 'Calibri', 'Arial', sans-serif; /* Fuente documento */
-            line-height: 1.6;
-        }
-        
-        /* Ajustes para el contenido del manual dentro del tema oscuro */
-        .manual-content h1 { color: #2c3e50; border-bottom: 2px solid #3498db; }
-        .manual-content h2 { color: #2980b9; margin-top: 30px; border-bottom: 1px solid #eee; }
-        .manual-content h3 { color: #16a085; margin-top: 20px; }
-        .manual-content code { background-color: #f8f9fa; color: #c7254e; padding: 2px 4px; }
-        .manual-content pre { background-color: #f4f4f4; padding: 15px; border-left: 5px solid #3498db; }
-        .manual-content table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        .manual-content th, .manual-content td { border: 1px solid #ddd; padding: 10px; color: #333; }
-        .manual-content th { background-color: #3498db; color: white; }
-        
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: rgba(123, 47, 247, 0.2);
-            border: 1px solid rgba(176, 124, 255, 0.3);
-            border-radius: 30px;
-            color: var(--purple-pale);
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 20px;
-            transition: all 0.3s;
-        }
-        .back-button:hover {
-            background: rgba(123, 47, 247, 0.4);
-            transform: translateX(-5px);
-        }
-    </style>
 </head>
 <body>
 

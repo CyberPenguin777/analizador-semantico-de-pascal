@@ -68,9 +68,6 @@ function runAnalysis(string $source): array {
 </head>
 <body>
 
-<!-- Overlay de nebulosa -->
-<div class="nebula-overlay"></div>
-
 <div class="main-container">
 
     <!-- ═══ HEADER ═══ -->
@@ -85,19 +82,9 @@ function runAnalysis(string $source): array {
 
         <form method="POST" enctype="multipart/form-data" id="analysis-form">
             <div class="code-area-wrapper">
-                <!-- Barra de terminal -->
-                <div class="code-area-header">
-                    <div class="terminal-dots">
-                        <span class="dot-red"></span>
-                        <span class="dot-yellow"></span>
-                        <span class="dot-green"></span>
-                    </div>
-                    <span class="filename">programa.pas</span>
-                </div>
-                
-                <!-- Área de código estilo terminal -->
+                <span class="filename">programa.pas</span>
                 <textarea 
-                    class="code-input" 
+                    aria-label="Código fuente Pascal"
                     name="source_code" 
                     id="source-code"
                     placeholder="Escribe o pega tu código Pascal aquí...&#10;&#10;program MiPrograma;&#10;var&#10;  x: integer;&#10;begin&#10;  x := 10;&#10;  writeln(x);&#10;end."
@@ -108,7 +95,6 @@ function runAnalysis(string $source): array {
             <!-- Botones de acción -->
             <div class="btn-group">
                 <button type="submit" class="btn btn-primary" id="btn-analyze">
-                    <span class="spinner"></span>
                     <span class="btn-text">Analizar</span>
                 </button>
 
@@ -127,8 +113,8 @@ function runAnalysis(string $source): array {
             </div>
 
             <!-- Ejemplos rápidos -->
-            <div style="margin-top: 16px;">
-                <span style="font-size: 0.85rem; color: rgba(176,124,255,0.6);">Ejemplos rápidos:</span>
+            <div class="examples">
+                <span>Ejemplos</span>
                 <div class="example-buttons">
                     <button type="button" class="btn-example" onclick="loadExample('valid')">Programa válido</button>
                     <button type="button" class="btn-example" onclick="loadExample('undeclared')">Variable no declarada</button>
@@ -149,20 +135,9 @@ function runAnalysis(string $source): array {
 
             Resumen del análisis
         </div>
-        <div style="display: flex; gap: 24px; flex-wrap: wrap;">
-            <div style="padding: 10px 20px; background: rgba(123,47,247,0.15); border-radius: 10px; text-align: center;">
-                <div style="font-size: 1.6rem; font-weight: 700; color: var(--purple-light);"><?= $results['tokenCount'] ?></div>
-                <div style="font-size: 0.78rem; color: rgba(176,124,255,0.6); text-transform: uppercase; letter-spacing: 1px;">Tokens</div>
-            </div>
-            <div style="padding: 10px 20px; background: rgba(123,47,247,0.15); border-radius: 10px; text-align: center;">
-                <div style="font-size: 1.6rem; font-weight: 700; color: var(--purple-light);"><?= count($results['symbols']) ?></div>
-                <div style="font-size: 0.78rem; color: rgba(176,124,255,0.6); text-transform: uppercase; letter-spacing: 1px;">Símbolos</div>
-            </div>
-            <div style="padding: 10px 20px; background: rgba(<?= $results['hasErrors'] ? '248,113,113' : '74,222,128' ?>,0.15); border-radius: 10px; text-align: center;">
-                <div style="font-size: 1.6rem; font-weight: 700; color: <?= $results['hasErrors'] ? 'var(--error-red)' : 'var(--success-green)' ?>;"><?= $results['errorCount'] ?></div>
-                <div style="font-size: 0.78rem; color: rgba(176,124,255,0.6); text-transform: uppercase; letter-spacing: 1px;">Errores</div>
-            </div>
-        </div>
+        <span>Tokens <strong><?= $results['tokenCount'] ?></strong></span>
+        <span>Símbolos <strong><?= count($results['symbols']) ?></strong></span>
+        <span>Errores <strong><?= $results['errorCount'] ?></strong></span>
     </section>
 
     <!-- ═══ RESULTADOS EN GRID ═══ -->
@@ -183,9 +158,9 @@ function runAnalysis(string $source): array {
                             <th>#</th>
                             <th>Identificador</th>
                             <th>Tipo</th>
-                            <th>Scope</th>
+                            <th>Ámbito</th>
                             <th>Línea</th>
-                            <th>Init</th>
+                            <th>Inicializado</th>
                             <th>Categoría</th>
                             <th>Usos</th>
                         </tr>
@@ -221,18 +196,16 @@ function runAnalysis(string $source): array {
         <!-- Panel: Errores Semánticos -->
         <section class="panel" id="errors-panel">
             <div class="panel-title">
-                <span class="icon"><?= $results['hasErrors'] ? 'Error' : ($results['errorCount'] > 0 ? 'Aviso' : 'OK') ?></span>
                 <?= $results['hasErrors'] ? 'Errores detectados' : ($results['errorCount'] > 0 ? 'Advertencias detectadas' : 'Resultado del análisis') ?>
             </div>
 
             <?php if ($results['errorCount'] === 0): ?>
-                <!-- Compilación exitosa -->
+                <!-- Sin errores semánticos -->
                 <div class="success-message">
 
                     <div>
-                        <strong>Compilación exitosa</strong><br>
+                        <strong>Sin errores semánticos</strong><br>
                         <span style="font-size: 0.9rem; opacity: 0.8;">
-                            El código Pascal no contiene errores semánticos.
                             Todos los tipos son compatibles y las variables están correctamente declaradas.
                         </span>
                     </div>
@@ -241,7 +214,6 @@ function runAnalysis(string $source): array {
                 <ul class="error-list" id="error-list">
                     <?php foreach ($results['errors'] as $error): ?>
                     <li class="error-item <?= $error['severity'] ?>">
-                        <span class="error-icon"><?= $error['icon'] ?></span>
                         <div class="error-details">
                             <div class="error-msg"><?= htmlspecialchars($error['message']) ?></div>
                             <div class="error-meta">Línea <?= $error['line'] ?> · <?= $error['type'] ?></div>
@@ -398,11 +370,6 @@ document.getElementById('file-upload').addEventListener('change', function(e) {
         // Auto-enviar el formulario al cargar archivo
         document.getElementById('analysis-form').submit();
     }
-});
-
-// Spinner de carga
-document.getElementById('analysis-form').addEventListener('submit', function() {
-    document.getElementById('btn-analyze').classList.add('loading');
 });
 
 // Soporte para Tab dentro del textarea

@@ -16,21 +16,20 @@
 
     <style>
         :root {
-            --bg-deep: #10002b;
-            --bg-purple: #240046;
-            --bg-panel: rgba(60, 9, 108, 0.75);
-            --accent: #e0aaff;
-            --accent-glow: rgba(224, 170, 255, 0.5);
+            --bg-deep: #11171d;
+            --bg-base: #161c23;
+            --bg-panel: #222c36;
+            --accent: #80dfc5;
             --highlight: #ff9e00;
             --text-main: #ffffff;
-            --text-sec: #e0c3fc;
-            --code-bg: #19002e;
-            --border-color: rgba(224, 170, 255, 0.2);
+            --text-sec: #cedae3;
+            --code-bg: #11171d;
+            --border-color: #465361;
             --success-color: #52b788;
         }
 
         body {
-            background: radial-gradient(circle at 50% 0%, #5a189a, var(--bg-deep));
+            background: var(--bg-deep);
             color: var(--text-main);
             font-family: 'Outfit', sans-serif;
             overflow: hidden;
@@ -47,14 +46,11 @@
             letter-spacing: -0.02em;
             margin-bottom: 0.75rem;
             color: #fff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
         h1 {
             font-size: 2.5rem;
-            background: linear-gradient(to right, #fff, #e0aaff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+
             line-height: 1.1;
         }
 
@@ -75,89 +71,6 @@
 
         .fs-4 {
             font-size: 1.15rem !important;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-15px);
-            }
-
-            100% {
-                transform: translateY(0px);
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .slide.active .panel {
-            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .slide.active h1,
-        .slide.active h2 {
-            animation: fadeInUp 0.6s ease 0.1s both;
-        }
-
-        .slide.active p,
-        .slide.active li,
-        .slide.active .text-sec {
-            animation: fadeInUp 0.6s ease 0.3s both;
-        }
-
-        .slide.active .row,
-        .slide.active .schema-box,
-        .slide.active .code-container {
-            animation: fadeInUp 0.6s ease 0.5s both;
         }
 
         .slide {
@@ -189,12 +102,11 @@
 
         .panel {
             background: var(--bg-panel);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+
             border: 1px solid var(--border-color);
-            border-radius: 1.2rem;
+            border-radius: 8px;
             padding: 2.5rem 3rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
             width: 100%;
             max-width: 1300px;
             max-height: 88vh;
@@ -226,11 +138,10 @@
             display: flex;
             gap: 1.5rem;
             z-index: 100;
-            background: rgba(16, 0, 43, 0.9);
+            background: #222c36;
             padding: 0.8rem 2rem;
-            border-radius: 50px;
+            border-radius: 6px;
             border: 1px solid var(--accent);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .nav-btn {
@@ -246,7 +157,6 @@
         .nav-btn:hover {
             color: #fff;
             transform: scale(1.2);
-            text-shadow: 0 0 10px var(--accent);
         }
 
         .page-indicator {
@@ -276,7 +186,7 @@
         }
 
         .schema-box {
-            background: rgba(255, 255, 255, 0.05);
+            background: #222c36;
             border: 2px solid var(--accent);
             padding: 1.5rem;
             border-radius: 0.9rem;
@@ -292,7 +202,7 @@
         }
 
         code.inline {
-            background: rgba(0, 0, 0, 0.5);
+            background: #222c36;
             padding: 2px 6px;
             border-radius: 4px;
             font-family: 'JetBrains Mono';
@@ -311,7 +221,7 @@
 
         .code-container pre {
             margin: 0;
-            color: #e0c3fc;
+            color: #cedae3;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.95rem;
             white-space: pre-wrap;
@@ -321,7 +231,7 @@
             position: absolute;
             top: 8px;
             right: 8px;
-            background: var(--bg-purple);
+            background: var(--bg-base);
             color: var(--accent);
             border: 1px solid var(--accent);
             padding: 4px 12px;
@@ -337,19 +247,9 @@
             color: var(--bg-deep);
         }
 
-        /* Imágenes Laterales */
-        .side-img-left {
-            animation: float 6s ease-in-out infinite, slideInLeft 1s ease-out;
-        }
-
-        .side-img-right {
-            animation: float 6s ease-in-out infinite reverse, slideInRight 1s ease-out;
-        }
-
         .logo-container img {
             max-height: 90px;
             margin-bottom: 1.5rem;
-            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
         }
     </style>
 </head>
@@ -358,16 +258,6 @@
 
     <!-- 1. PORTADA -->
     <section class="slide active">
-        <!-- Imágenes Equipo a los lados (Comentadas hasta tener los archivos)
-        <div class="side-img-left" style="position: absolute; left: 1.5vw; bottom: 0; width: 20vw; z-index: 1;">
-            <img src="1.png"
-                style="width: 100%; mask-image: linear-gradient(to top, rgba(0,0,0,1) 50%, transparent 100%); -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 50%, transparent 100%);">
-        </div>
-        <div class="side-img-right" style="position: absolute; right: 1.5vw; bottom: 0; width: 20vw; z-index: 1;">
-            <img src="2.png"
-                style="width: 100%; mask-image: linear-gradient(to top, rgba(0,0,0,1) 50%, transparent 100%); -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 50%, transparent 100%);">
-        </div>
-        -->
 
         <div class="panel text-center" style="max-width: 800px; z-index: 5;">
             <div class="logo-container">
@@ -415,7 +305,7 @@
                         El análisis semántico es el "detective" que valida que todo tenga sentido y respete las reglas.
                     </p>
                     <div class="mt-4 p-3 rounded"
-                        style="background: rgba(0,0,0,0.3); border-left: 3px solid var(--highlight);">
+                        style="background: #222c36;">
                         <h4 class="text-white">Analogía de lenguaje común:</h4>
                         <p class="fs-5 mb-1"><span class="text-success">"La casa se comió al pájaro azul."</span></p>
                         <p class="mb-0">
@@ -451,7 +341,7 @@
                         El compilador necesita "recordar" a todos los actores involucrados. Esto se logra mediante la
                         <strong>Tabla de símbolos</strong>.
                     </p>
-                    <div class="p-4 border border-secondary rounded mt-3" style="background: rgba(255,255,255,0.05);">
+                    <div class="p-4 border border-secondary rounded mt-3" style="background: #222c36;">
                         <h4 class="text-accent">Analogía: el directorio telefónico</h4>
                         <p class="mb-0">
                             Si el código dice <code class="inline">escribir(edad);</code>, el compilador debe ir a su
@@ -696,9 +586,9 @@ var
 begin
   clave_num := 500;
   cadena_txt := 'PruebaTexto';
-  
+
   clave_num := cadena_txt; // ERROR: Conflicto - Quieres poner String en un Integer.
-  
+
   // Promoción Segura:
   precio := clave_num; // ÉXITO: Integer promovido a Real con seguridad.
 end.</code></pre>
@@ -807,7 +697,7 @@ end.</code></pre>
 
             <div class="row g-3 text-start mb-4">
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: rgba(0,0,0,0.5);">
+                    <div class="p-3 border rounded h-100" style="background: #222c36;">
                         <h5 class="text-highlight mb-1">Pedro Cauich Pat</h5>
                         <p class="small text-white">Núcleo central. Construcción y codificación en PHP del ámbito de
                             variables, validación de inferencias de tipo seguras y estructura de la Tabla de
@@ -815,7 +705,7 @@ end.</code></pre>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: rgba(0,0,0,0.5);">
+                    <div class="p-3 border rounded h-100" style="background: #222c36;">
                         <h5 class="text-info mb-1">Brenda Chan Xooc</h5>
                         <p class="small text-white">FrontEnd. Diseño UI del simulador y panel de reporte
                             semántico. Responsabilidad total de la compatibilidad asíncrona web y presentación visual.
@@ -823,14 +713,14 @@ end.</code></pre>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: rgba(0,0,0,0.5);">
+                    <div class="p-3 border rounded h-100" style="background: #222c36;">
                         <h5 class="text-accent mb-1">Danneshe Corona Noh</h5>
                         <p class="small text-white">Calidad y pruebas. Desarrollo de batería de
                             ejemplos de choque y casos límite para detectar errores en la lógica de control.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="p-3 border rounded h-100" style="background: rgba(0,0,0,0.5);">
+                    <div class="p-3 border rounded h-100" style="background: #222c36;">
                         <h5 class="text-success mb-1">Reyna Estrella Dzul</h5>
                         <p class="small text-white">Documentación y presentación. Consolidación de información en el
                             manual de usuario web, validación del contenido con la rúbrica y formato expositivo.</p>
@@ -839,7 +729,7 @@ end.</code></pre>
             </div>
 
             <div class="p-3 rounded border border-warning text-center mx-auto"
-                style="background: rgba(255, 158, 0, 0.1); max-width: 90%;">
+                style="background: #222c36; max-width: 90%;">
                 <h4 class="text-warning mb-2">Uso ético de la inteligencia artificial</h4>
                 <p class="fs-6 mb-0 text-white">Hemos empleado esquemas conversacionales IA exclusivamente como
                     asistencia de <em>pair-programming</em> enfocada en el depurado de expresiones regulares en PHP.
@@ -901,7 +791,7 @@ end.</code></pre>
                 btn.style.color = "var(--bg-deep)";
                 setTimeout(() => {
                     btn.innerText = ogText;
-                    btn.style.background = "var(--bg-purple)";
+                    btn.style.background = "var(--bg-base)";
                     btn.style.color = "var(--accent)";
                 }, 2000);
             });

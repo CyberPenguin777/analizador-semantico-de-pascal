@@ -1,10 +1,8 @@
 <?php
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
-<div class="nebula-overlay"></div>
 <header class="header">
-    <h1> Analizador semántico Pascal</h1>
-    <p class="subtitle">Lenguajes y Autómatas II</p>
+    <h1>Analizador semántico Pascal</h1>
     <nav class="nav-tabs">
         <a href="index.php" class="nav-tab <?= $current_page == 'index.php' ? 'active' : '' ?>">Simulador</a>
         <a href="manual.php" class="nav-tab <?= $current_page == 'manual.php' ? 'active' : '' ?>">Manual de usuario</a>

@@ -12,10 +12,10 @@
         .presentation-container {
             width: 100%;
             height: 85vh; /* Regresado a un tamaño manejable para la página web */
-            border-radius: var(--radius);
+            border-radius: 6px;
             overflow: hidden;
-            border: 1px solid var(--glass-border);
-            background: var(--purple-dark);
+            border: 1px solid var(--line);
+            background: var(--code);
             margin-bottom: 24px;
             position: relative; /* Indispensable para botón superpuesto */
         }
@@ -52,26 +52,6 @@
             position: absolute;
             bottom: 25px;
             right: 25px;
-            background: rgba(123, 47, 247, 0.85);
-            color: white;
-            border: 1px solid rgba(176, 124, 255, 0.5);
-            padding: 12px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            z-index: 100;
-            font-weight: 500;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            backdrop-filter: blur(5px);
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-
-        .btn-fullscreen:hover {
-            background: rgba(123, 47, 247, 1);
-            transform: translateY(-2px);
         }
     </style>
 </head>

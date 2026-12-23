@@ -43,7 +43,6 @@
         pre {
             background-color: #f4f4f4;
             padding: 15px;
-            border-left: 5px solid #3498db;
             overflow-x: auto;
             font-family: 'Consolas', monospace;
             font-size: 0.9em;
@@ -51,14 +50,12 @@
 
         .note {
             background-color: #e8f6f3;
-            border-left: 5px solid #1abc9c;
             padding: 15px;
             margin: 20px 0;
         }
 
         .error-example {
             background-color: #fdeaea;
-            border-left: 5px solid #e74c3c;
             padding: 15px;
             margin: 20px 0;
         }
@@ -103,7 +100,7 @@
         </p>
     </div>
 
-    <div class="note" style="border-left-color: #9b59b6; background-color: #f5eef8;">
+    <div class="note">
         <strong>Descarga de código fuente:</strong>
         Para ejecutar este proyecto en su propio servidor local o inspeccionar el código, puede descargar el proyecto
         completo desde nuestro repositorio oficial en GitHub:
@@ -158,20 +155,14 @@
     </ol>
 
     <h3>Paso 2: Cargar o escribir código</h3>
-    <p>En el editor principal, puede escribir su código Pascal. Para facilitar las pruebas, utilice la barra lateral:
-    </p>
-    <ul>
-        <li><strong>Botones verdes:</strong> Cargan ejemplos que compilan correctamente.</li>
-        <li><strong>Botones rojos:</strong> Cargan ejemplos con errores intencionales para probar el validador.</li>
-    </ul>
-    </li>
-    <p></p>
-    <p>También puede añadir archivos .pas desde su computadora.</p>
+    <p>Escriba el código en el editor o seleccione <strong>Abrir archivo .pas</strong>.</p>
+    <p>Para probar el analizador, elija un ejemplo debajo del editor. Compare los resultados de
+        <strong>Programa válido</strong> y <strong>Variable no declarada</strong>.</p>
 
 
 
     <h3>Paso 3: Analizar</h3>
-    <p>Haga clic en el botón <strong>"Analizar código"</strong>. El sistema procesará el texto lexicamente,
+    <p>Haga clic en el botón <strong>Analizar</strong>. El sistema procesará el texto léxicamente,
         sintácticamente y semánticamente.</p>
 
     <h2>4. Interpretación de resultados</h2>
