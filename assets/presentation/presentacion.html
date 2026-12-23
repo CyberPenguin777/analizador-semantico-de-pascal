@@ -5,153 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Análisis semántico en Pascal</title>
     <script src="../theme.js"></script>
-    <link rel="stylesheet" href="../css/styles.css" />
-    <style>
-      body {
-        width: 100%;
-        max-width: none;
-        height: 100dvh;
-        display: grid;
-        grid-template-rows: minmax(0, 1fr) auto;
-        background: var(--surface);
-        font-size: clamp(17px, 2vw, 30px);
-      }
-      .slide {
-        display: none;
-        overflow: auto;
-        padding: 4vh 7vw;
-        overflow-wrap: anywhere;
-      }
-      .slide.active {
-        display: grid;
-        align-content: safe center;
-      }
-      h1,
-      h2,
-      h3,
-      p,
-      pre,
-      dl {
-        margin: 0 0 0.8em;
-      }
-      h1,
-      h2 {
-        font-size: 1.85em;
-        line-height: 1.15;
-        letter-spacing: -0.025em;
-      }
-      h3 {
-        font-size: 1.05em;
-      }
-      p {
-        max-width: 65ch;
-      }
-      img {
-        width: 105px;
-        max-height: 90px;
-        object-fit: contain;
-        margin-bottom: 1em;
-      }
-      code,
-      dt {
-        color: var(--accent);
-      }
-      pre {
-        font: 0.88em/1.38 monospace;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        margin: 0;
-      }
-      dl,
-      .example {
-        display: grid;
-        grid-template-columns: 1fr 1.2fr;
-        gap: 0.75em 2em;
-      }
-      dd {
-        margin: 0;
-      }
-      .example {
-        grid-template-columns: 1.25fr 1fr;
-        align-items: center;
-      }
-      .example > * {
-        min-width: 0;
-      }
-      nav {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 4px;
-        border-top: 1px solid var(--line);
-        font-size: 16px;
-      }
-      input {
-        width: 4em;
-        font: inherit;
-        color: inherit;
-        background: var(--code);
-        border: 1px solid var(--stroke);
-        padding: 5px;
-        text-align: center;
-      }
-      @media (max-width: 740px) {
-        .example,
-        dl {
-          display: block;
-        }
-        dd,
-        pre {
-          margin-bottom: 1em;
-        }
-        nav {
-          gap: 6px;
-        }
-        h1,
-        h2 {
-          font-size: 1.55em;
-        }
-      }
-      @media print {
-        @page {
-          size: 320mm 180mm;
-          margin: 0;
-        }
-        body {
-          display: block;
-          height: auto;
-          font-size: 24px;
-        }
-        .slide,
-        .slide.active {
-          display: grid;
-          align-content: center;
-          break-after: page;
-          height: 180mm;
-          padding: 12mm 21mm;
-          overflow: visible;
-        }
-        nav,
-        button {
-          display: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="presentacion.css" />
   </head>
   <body>
-    <section class="slide active">
-      <img src="../img/logo.png" alt="Instituto Tecnológico Superior de Valladolid" />
-      <h1>Análisis semántico en Pascal</h1>
-      <p>
-        Lenguajes y Autómatas II · Unidad 1<br />Ingeniería en Sistemas Computacionales · 6.º C<br />TecNM,
-        campus Valladolid
-      </p>
-      <p>
-        Pedro Antonio Cauich Pat y Brenda Argelia Chan Xooc<br />Gabriel Danneshe Corona Noh y Reyna
-        Saray Estrella Dzul
-      </p>
-      <p>Docente: Mtro. José Leonel Pech May</p>
+    <section class="slide active cover">
+      <div>
+        <img src="../img/logo.png" alt="Instituto Tecnológico Superior de Valladolid" />
+        <h1>Análisis semántico en Pascal</h1>
+        <p>
+          Lenguajes y Autómatas II · Unidad 1<br />Ingeniería en Sistemas Computacionales · 6.º C<br />TecNM,
+          campus Valladolid
+        </p>
+        <p>
+          Pedro Antonio Cauich Pat y Brenda Argelia Chan Xooc<br />Gabriel Danneshe Corona Noh y Reyna
+          Saray Estrella Dzul
+        </p>
+        <p>Docente: Mtro. José Leonel Pech May</p>
+      </div>
+      <svg
+        viewBox="0 0 400 330"
+        role="img"
+        aria-label="La suma tiene como operandos el producto de precio por cantidad y el cargo de 0.50"
+      >
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M180 70 L125 129 M226 68 L303 137 M91 191 L50 260 M136 191 L196 260" />
+          <circle cx="202" cy="45" r="34" />
+          <circle cx="112" cy="163" r="34" />
+        </g>
+        <g fill="currentColor" text-anchor="middle" font-size="26">
+          <text x="202" y="57" font-size="40">+</text>
+          <text x="112" y="176" font-size="40">×</text>
+          <text x="325" y="170">0.50</text>
+          <text x="51" y="293">precio</text>
+          <text x="202" y="293">cantidad</text>
+        </g>
+      </svg>
     </section>
     <section class="slide">
       <h2>¿Se pueden vender 2.5 piezas?</h2>
@@ -247,19 +135,31 @@ end;</pre>
         resultado.
       </p>
     </section>
-    <section class="slide">
+    <section class="slide tree">
       <h2>Cómo se analiza la compra</h2>
       <p>
         El analizador léxico reconoce unidades de texto, como el nombre <code>precio</code> o el signo
         <code>*</code>. El analizador sintáctico organiza esas unidades en un árbol que representa la
         expresión.
       </p>
-      <pre>
-            +
-          /   &#92;
-         *    0.50
-       /   &#92;
-  precio   cantidad</pre>
+      <svg
+        viewBox="0 0 400 330"
+        role="img"
+        aria-label="La suma tiene como operandos el producto de precio por cantidad y el cargo de 0.50"
+      >
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M180 70 L125 129 M226 68 L303 137 M91 191 L50 260 M136 191 L196 260" />
+          <circle cx="202" cy="45" r="34" />
+          <circle cx="112" cy="163" r="34" />
+        </g>
+        <g fill="currentColor" text-anchor="middle" font-size="26">
+          <text x="202" y="57" font-size="40">+</text>
+          <text x="112" y="176" font-size="40">×</text>
+          <text x="325" y="170">0.50</text>
+          <text x="51" y="293">precio</text>
+          <text x="202" y="293">cantidad</text>
+        </g>
+      </svg>
       <p>
         El árbol muestra por qué la multiplicación se revisa antes que la suma. El analizador semántico
         consulta los tipos en la tabla de símbolos y comprueba cada operación.
@@ -381,7 +281,7 @@ end.</pre>
         importe esperado.
       </p>
     </section>
-    <section class="slide">
+    <section class="slide team">
       <h2>Equipo de trabajo</h2>
       <dl>
         <dt>Pedro Antonio Cauich Pat</dt>
@@ -405,6 +305,24 @@ end.</pre>
       <button id="next">Siguiente</button>
     </nav>
     <script>
+      for (const block of document.querySelectorAll("pre")) {
+        const lines = block.textContent.split("\n");
+        block.replaceChildren();
+        lines.forEach((line, i) => {
+          const row = document.createElement("span");
+          for (const [index, token] of line
+            .split(/\b(program|var|begin|end|procedure|for|to|do|integer|string|real)\b/i)
+            .entries()) {
+            if (index % 2) {
+              const keyword = document.createElement("b");
+              keyword.textContent = token;
+              row.append(keyword);
+            } else row.append(token);
+          }
+          if (i) block.append("\n");
+          block.append(row);
+        });
+      }
       const slides = document.querySelectorAll(".slide");
       const input = document.querySelector("#slideInput");
       input.max = slides.length;

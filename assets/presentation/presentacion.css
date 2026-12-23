@@ -1,0 +1,290 @@
+:root {
+  color-scheme: dark;
+  --paper: #231c30;
+  --ink: #eeeaf5;
+  --title: #faf7ff;
+  --accent: #d6baff;
+  --rule: #51465f;
+  --code: #161020;
+  --muted: #c1b4cf;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #fbf9fd;
+  --ink: #383344;
+  --title: #35204f;
+  --accent: #623799;
+  --rule: #dcd4e7;
+  --code: #302044;
+  --muted: #71647f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    clamp(17px, min(2.05vw, 3.42vh), 34px)/1.45 Arial,
+    sans-serif;
+}
+.slide {
+  display: none;
+  align-content: safe center;
+  gap: 1em;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: auto;
+  padding: 4vh 7vw;
+  overflow-wrap: anywhere;
+}
+.slide.active {
+  display: grid;
+}
+h1,
+h2,
+h3,
+p,
+pre,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2 {
+  font:
+    normal 2.12em/1.08 Georgia,
+    "Liberation Serif",
+    serif;
+  color: var(--title);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1em;
+  color: var(--title);
+}
+p {
+  text-wrap: pretty;
+}
+.cover {
+  background: #34204e;
+  color: #f3eefa;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+}
+.cover h1 {
+  font-size: 3.2em;
+  color: white;
+  margin: 0.35em 0;
+}
+.cover img {
+  width: 3.2em;
+  display: block;
+}
+.cover p {
+  font-size: 0.8em;
+  color: #ded3eb;
+}
+.cover p + p {
+  margin-top: 1em;
+}
+.cover svg {
+  color: #dfc9ff;
+}
+code,
+pre,
+svg text {
+  font-family: "Liberation Mono", monospace;
+}
+code,
+dt {
+  color: var(--accent);
+}
+pre {
+  background: var(--code);
+  color: #faf7ff;
+  font-size: 0.85em;
+  line-height: 1.45;
+  padding: 1.15em 1.35em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  counter-reset: line;
+}
+pre span::before {
+  counter-increment: line;
+  content: counter(line, decimal-leading-zero);
+  color: #b5a5c9;
+  display: inline-block;
+  width: 4ch;
+  user-select: none;
+}
+pre b {
+  color: #dab8ff;
+}
+dl {
+  display: grid;
+  grid-template-columns: 0.85fr 1.25fr;
+}
+dt,
+dd {
+  border-top: 1px solid var(--rule);
+  padding: 0.65em 0;
+}
+dt {
+  padding-right: 1em;
+}
+.example,
+.tree.active {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 2em;
+}
+.example > * {
+  min-width: 0;
+}
+.example p + p,
+.example button {
+  margin-top: 1em;
+}
+.tree h2 {
+  grid-column: 1/-1;
+}
+.tree svg {
+  grid-column: 2;
+  grid-row: 2/4;
+}
+svg {
+  width: 100%;
+  color: var(--accent);
+}
+.team {
+  font-size: 0.9em;
+  gap: 0.6em;
+}
+.team dt,
+.team dd {
+  padding: 0.42em 0;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  color: var(--muted);
+}
+button,
+input {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  padding: 6px;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+input {
+  width: 3.6em;
+  text-align: center;
+  border: 1px solid var(--rule);
+}
+.example button {
+  font-size: 0.85em;
+  padding-left: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media screen and (max-width: 740px) {
+  .slide {
+    padding: 24px 6vw;
+    gap: 16px;
+  }
+  h2 {
+    font-size: 1.8em;
+  }
+  .cover,
+  .example,
+  .tree.active,
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cover h1 {
+    font-size: 2.5em;
+  }
+  .cover svg {
+    display: none;
+  }
+  .tree svg {
+    grid-column: auto;
+    grid-row: 3;
+    width: min(100%, 320px);
+    justify-self: center;
+  }
+  .example {
+    gap: 1em;
+  }
+  pre {
+    padding: 1em;
+    font-size: 0.82em;
+  }
+  dd {
+    border: none;
+    padding-top: 0;
+  }
+  dt {
+    padding-bottom: 0.2em;
+  }
+  nav {
+    gap: 5px;
+    font-size: 14px;
+  }
+}
+@page {
+  size: 320mm 180mm;
+  margin: 0;
+}
+@media print {
+  body {
+    display: block;
+    height: auto;
+    font-size: 24px;
+    print-color-adjust: exact;
+    counter-reset: pageNumber;
+  }
+  .slide,
+  .slide.active {
+    display: grid;
+    height: 180mm;
+    background-color: var(--paper);
+    padding: 12mm 21mm;
+    position: relative;
+    break-after: page;
+    overflow: hidden;
+    counter-increment: pageNumber;
+  }
+  .slide.cover {
+    background: #34204e;
+  }
+  .slide:not(.cover)::after {
+    content: counter(pageNumber, decimal-leading-zero);
+    position: absolute;
+    right: 10mm;
+    bottom: 8mm;
+    font: 16px monospace;
+    color: var(--muted);
+  }
+  nav,
+  button {
+    display: none;
+  }
+}
