@@ -8,104 +8,88 @@ Una instrucción puede respetar la sintaxis de Pascal y aun así asignar texto a
 
 [Ver el ejemplo en modo claro](capturas/modo-claro.png)
 
-## Disponibilidad de la demo
+Si el servicio lleva un tiempo inactivo, la primera carga puede tardar cerca de un minuto.
 
-La primera carga puede tardar cerca de un minuto si el servicio ha estado inactivo.
+## Primera prueba
 
-## Prueba con un programa de ejemplo
+Copia el [ejemplo de conversión de tipos](examples/correctos/01_PromocionTipos.pas) en el editor y pulsa **Analizar**. La asignación `decimal := entero` es válida porque una variable de tipo `real` admite un valor entero.
 
-Inicia el servidor de PHP 8 desde la raíz del proyecto con `php -S 127.0.0.1:8000`. Abre [el editor](http://127.0.0.1:8000/) y prueba el ejemplo de [conversión de tipos](examples/correctos/01_PromocionTipos.pas). Después compara el resultado con el de [una variable sin declarar](examples/incorrectos/07_ErrorNoDeclarada.pas).
+En el [ejemplo de variable sin declarar](examples/incorrectos/07_ErrorNoDeclarada.pas), el nombre `extra` aparece en una asignación y después en `writeln`. Ambos mensajes tienen el mismo origen. Si querías usar la variable ya declarada, sustituye las dos apariciones de `extra` por `oficial`.
 
-El análisis admite arreglos de una dimensión. La generación de código intermedio corresponde al [generador de código de tres direcciones](https://github.com/CyberPenguin777/generador-tac-pascal).
+El análisis comprueba las reglas del lenguaje sin ejecutar el programa. Para ver cómo se traduce una expresión, abre el [generador de código de tres direcciones](https://github.com/CyberPenguin777/generador-tac-pascal).
 
-[Manual de usuario](docs/Manual%20de%20usuario%20-%20Analizador%20Pascal.pdf)
+## Ejecución local
+
+Desde la raíz del repositorio, inicia el servidor con PHP 8.
+
+```sh
+php -S 127.0.0.1:8000
+```
+
+Abre [el editor local](http://127.0.0.1:8000/). El [manual de usuario en PDF](docs/Manual%20de%20usuario%20-%20Analizador%20Pascal.pdf) explica cómo corregir un diagnóstico. La [presentación](assets/presentation/presentacion.html) incluye ejercicios para practicar.
 
 ## Reglas de validación
 
-### Tipado de datos (R1-R11)
+Los códigos de las tablas identifican las reglas en el [analizador semántico](core/semanticAnalyzer.php). La interfaz muestra el mensaje y la línea donde se detectó el problema.
 
-| Código | Validación                            | Ejemplo                             |
-| ------- | -------------------------------------- | ----------------------------------- |
-| R1      | Compatibilidad en asignaciones         | `edad := 'texto'` → error           |
-| R2      | Compatibilidad en operaciones aritméticas     | `3 + true` → error                  |
-| R3      | Compatibilidad en operaciones relacionales     | `'abc' > 5` → error                 |
-| R4      | Compatibilidad en operaciones lógicas         | `5 and true` → error                |
-| R5      | Promoción integer → real             | `var r: real; r := 5` → válido       |
-| R6      | Prohibición real → integer           | `var i: integer; i := 3.14` → error |
-| R7      | Condiciones boolean en IF/WHILE/REPEAT | `if 42 then...` → error             |
-| R8      | Control del bucle en números enteros           | `var r: real; for r := ...` → error |
-| R9      | NOT solo con boolean                   | `not 5` → error                     |
-| R10     | Negación solo con numéricos          | `-'texto'` → error                  |
-| R11     | Tipo no reconocido en VAR              | `var x: entero;` → error            |
+### Tipos de datos
 
-### Detección de ambigüedad (A1-A8)
+| Regla | Qué se comprueba | Ejemplo |
+| --- | --- | --- |
+| R1 | El destino admite el valor asignado. | Una variable entera rechaza `'texto'`. |
+| R2 | Los operandos admiten la operación aritmética. | `3 + true` es inválido. |
+| R3 | Los valores se pueden comparar. | `'abc' > 5` mezcla texto y número. |
+| R4 | Los operadores lógicos reciben valores booleanos. | `5 and true` es inválido. |
+| R5 | Un entero se puede asignar a un real. | `r := 5` es válido si `r` es real. |
+| R6 | Un real requiere conversión para guardarse como entero. | `i := 3.14` falla si `i` es entero. |
+| R7 | Las condiciones de `if`, `while` y `until` deben ser booleanas. | `if 42 then` carece de una condición válida. |
+| R8 | El contador de un ciclo `for` debe ser entero. | Una variable de tipo `real` no sirve como contador. |
+| R9 | `not` requiere un booleano. | `not 5` es inválido. |
+| R10 | El signo menos requiere un número. | `-'texto'` es inválido. |
+| R11 | El tipo declarado debe ser reconocible. | Usa `integer` en lugar de `entero`. |
 
-| Código | Validación                   | Ejemplo                                                 |
-| ------- | ----------------------------- | ------------------------------------------------------- |
-| A1      | Declaración repetida en el mismo ámbito | `var x: integer; x: real;` → error                      |
-| A2      | Ocultación de una variable externa        | `x` declarada en global y en bloque → advertencia           |
-| A3      | Mismo nombre, diferente tipo  | `x: integer` (global) vs `x: real` (bloque) → advertencia |
-| A4      | Variable no declarada         | `y := 10` (sin var y) → error                           |
-| A5      | Variable no inicializada      | `writeln(x)` (x sin valor previo) → advertencia             |
-| A6      | Variable nunca utilizada      | `var x: integer;` (nunca se usa) → advertencia              |
-| A7      | Modificar variable FOR        | `for i := 1 to 10 do i := 5` → error                    |
-| A8      | Contexto ambiguo              | Múltiples declaraciones del mismo nombre → advertencia       |
+### Declaraciones y uso de variables
 
----
+| Regla | Situación | Diagnóstico |
+| --- | --- | --- |
+| A1 | El mismo nombre se declara dos veces en un ámbito. | Error de redeclaración. |
+| A2 | El nombre aparece en distintos ámbitos. | Este analizador lo marca como error de ambigüedad. |
+| A3 | Las declaraciones de distintos ámbitos tienen tipos diferentes. | Se añade un error de tipo. |
+| A4 | Se usa un nombre sin declaración visible. | Error de variable no declarada. |
+| A5 | Se lee una variable antes de asignarle un valor. | Advertencia. |
+| A6 | El programa nunca lee la variable. | La advertencia distingue si recibió un valor. |
+| A7 | El cuerpo de un `for` modifica el contador. | Error de asignación. |
+| A8 | Una referencia se resuelve en un ámbito externo. | El código revisa los ámbitos sin emitir otro mensaje por esta comprobación. |
 
 ## Tabla de símbolos
 
-La tabla de símbolos contiene los siguientes campos para cada identificador:
+Busca el **identificador** en la tabla y revisa su **ámbito** para saber qué declaración corresponde a la expresión. La columna **Línea** indica dónde se declaró. **Tipo** describe los valores que admite y **Categoría** distingue, por ejemplo, una variable de una constante.
 
-| Campo         | Descripción                | Ejemplo       |
-| ------------- | --------------------------- | ------------- |
-| Identificador | Nombre de la variable       | `resultado` |
-| Tipo          | Tipo de dato declarado      | `real`      |
-| Scope         | Alcance donde fue declarada | `global`    |
-| Línea        | Línea de declaración      | `4`         |
-| Inicializada  | ¿Se le asignó un valor?   | `Sí`       |
-| Categoría    | Tipo de símbolo            | `variable`  |
-| Usos          | Veces que fue referenciada  | `3`         |
+**Inicializado** indica si el analizador registró una asignación. **Usos** cuenta las referencias que detectó durante el análisis. Una sola referencia dentro de un ciclo puede dar lugar a muchas lecturas al ejecutar el programa.
 
----
+## Compatibilidad de tipos
 
-## Tabla de compatibilidad de tipos
+Cada tipo básico admite valores de su propio tipo. También se permite asignar `integer` a `real` y `char` a `string`. Las conversiones inversas requieren atención porque pueden perder información.
 
-### Operaciones aritméticas
+| Operación | Operandos admitidos | Resultado |
+| --- | --- | --- |
+| `+`, `-`, `*` numéricos | Dos enteros o una combinación con reales | `integer` si ambos son enteros y `real` en los demás casos |
+| `/` | Números | `real`, incluso al dividir dos enteros |
+| `div`, `mod` | Dos enteros | `integer` |
+| `+` para concatenar | Cadenas o caracteres | `string` |
+| `and`, `or` | Dos booleanos | `boolean` |
 
-| Operación          | int y int | int y real | real y real |
-| ------------------- | ---------- | ----------- | ------------ |
-| `+`, `-`, `*` | → integer | → real     | → real      |
-| `/`               | → real    | → real     | → real      |
-| `div`, `mod`    | → integer | No          | No           |
+Las comparaciones válidas devuelven `boolean`. Los números admiten los seis operadores relacionales. Entre dos booleanos o dos cadenas se permiten `=` y `<>`. Entre dos caracteres también se admiten `<` y `>`.
 
-### Operaciones relacionales
+## Gramática del analizador
 
-| Operación                                  | int y int | int y real | real y real | bool y bool |
-| ------------------------------------------- | ---------- | ----------- | ------------ | ------------ |
-| `=`, `<>`, `<`, `>`, `<=`, `>=` | → boolean | → boolean  | → boolean   | → boolean   |
+Este extracto resume las construcciones del [analizador sintáctico](core/parser.php). Los corchetes indican elementos opcionales. Cuando forman parte del código Pascal aparecen entre comillas. El analizador admite arreglos de una dimensión. Lee la cláusula `uses` sin cargar unidades y omite el contenido de la sección `type`.
 
-### Asignaciones permitidas
-
-| De \ A            | integer | real       | boolean | char | string |
-| ----------------- | ------- | ---------- | ------- | ---- | ------ |
-| **integer** | Sí      | Sí (conversión) | No      | No   | No     |
-| **real**    | No      | Sí         | No      | No   | No     |
-| **boolean** | No      | No         | Sí      | No   | No     |
-| **char**    | No      | No         | No      | Sí   | Sí     |
-| **string**  | No      | No         | No      | No   | Sí     |
-
----
-
-## Gramática soportada
-
-El analizador sintáctico reconoce estas construcciones de Pascal.
-
-```
-<programa>      ::= PROGRAM <id> [ ( <id_list> ) ] ; <uses>? <block> .
+```text
+<programa>      ::= [ PROGRAM <id> [ ( <id_list> ) ] ; ] [ <uses> ] <block> .
 <uses>          ::= USES <id_list> ;
 <block>         ::= <decl_part> <statement_part>
-<decl_part>     ::= (<label_decl> | <const_decl> | <type_decl> | <var_decl> | <proc_decl> | <func_decl>)*
+<decl_part>     ::= (<const_decl> | <type_decl> | <var_decl> | <proc_decl> | <func_decl>)*
 <const_decl>    ::= CONST (<id> = <expr> ;)+
 <type_decl>     ::= TYPE (<id> = <type> ;)+
 <var_decl>      ::= VAR (<id_list> : <type> ;)+
@@ -114,14 +98,14 @@ El analizador sintáctico reconoce estas construcciones de Pascal.
 <param_list>    ::= [VAR|CONST] <id_list> : <type_id> (; [VAR|CONST] <id_list> : <type_id>)*
 <type>          ::= <simple_type> | <array_type> | <string_type>
 <simple_type>   ::= INTEGER | REAL | BOOLEAN | CHAR | STRING
-<array_type>    ::= ARRAY [ <range> ] OF <type>
-<string_type>   ::= STRING [ [ <int> ] ]
+<array_type>    ::= ARRAY "[" <range> "]" OF <type>
+<string_type>   ::= STRING [ "[" <int> "]" ]
 <statement_part>::= BEGIN <stmt_list> END
 <stmt_list>     ::= <stmt> (; <stmt>)*
-<stmt>          ::= <assign> | <proc_call> | <if> | <while> | <for> | <repeat> | <write> | <read> | <block>
+<stmt>          ::= <assign> | <proc_call> | <if> | <while> | <for> | <repeat> | <write> | <read> | <statement_part>
 <assign>        ::= <variable> := <expr>
 <proc_call>     ::= <id> [ ( <expr_list> ) ]
-<variable>      ::= <id> [ [ <expr> ] ]
+<variable>      ::= <id> [ "[" <expr> "]" ]
 <if>            ::= IF <expr> THEN <stmt> [ ELSE <stmt> ]
 <while>         ::= WHILE <expr> DO <stmt>
 <for>           ::= FOR <id> := <expr> (TO|DOWNTO) <expr> DO <stmt>
@@ -130,7 +114,4 @@ El analizador sintáctico reconoce estas construcciones de Pascal.
 <read>          ::= (READ|READLN) [ ( <variable_list> ) ]
 ```
 
----
-
-
-Lenguajes y Autómatas II, 2026
+Lenguajes y Autómatas II, 2026.
