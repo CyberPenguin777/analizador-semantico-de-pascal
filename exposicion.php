@@ -10,49 +10,16 @@
     <?php include 'includes/head.php'; ?>
     <style>
         .presentation-container {
-            width: 100%;
-            height: 85vh; /* Regresado a un tamaño manejable para la página web */
-            border-radius: 6px;
-            overflow: hidden;
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
+            height: 85dvh;
+            background: var(--surface);
             border: 1px solid var(--line);
-            background: var(--code);
             margin-bottom: 24px;
-            position: relative; /* Indispensable para botón superpuesto */
         }
-        
-        .presentation-frame {
-            /* Truco CSS: Hacer que el canvas sea 25% más grande y luego escalarlo hacia abajo con zoom out (0.8) */
-            width: 125%;
-            height: 125%;
-            transform: scale(0.8);
-            transform-origin: 0 0;
-            border: none;
-            transition: all 0.3s ease;
-        }
-
-        /* Estilos aplicados cuando el contenedor entre en Modo Pantalla Completa nativo */
-        .presentation-container:fullscreen {
-            height: 100vh !important;
-            border-radius: 0;
-            border: none;
-        }
-        .presentation-container:fullscreen .presentation-frame {
-            width: 100%;
-            height: 100%;
-            transform: scale(1); /* Volver al tamaño original al tener máximo espacio */
-        }
-        
-        /* Compatibilidad extra navegadores */
-        .presentation-container:-webkit-full-screen { height: 100vh; border-radius: 0; }
-        .presentation-container:-webkit-full-screen .presentation-frame { width: 100%; height: 100%; transform: scale(1); }
-        .presentation-container:-moz-full-screen { height: 100vh; border-radius: 0; }
-        .presentation-container:-moz-full-screen .presentation-frame { width: 100%; height: 100%; transform: scale(1); }
-
-        .btn-fullscreen {
-            position: absolute;
-            bottom: 25px;
-            right: 25px;
-        }
+        .presentation-container:fullscreen { height: 100dvh; }
+        .presentation-frame { width: 100%; height: 100%; border: none; }
+        .btn-fullscreen { justify-self: end; margin: 0 12px 10px; }
     </style>
 </head>
 <body>
@@ -60,24 +27,21 @@
     <?php include 'includes/header.php'; ?>
 
     <div class="presentation-container" id="pres-container">
-         <iframe src="assets/presentation/presentacion.html" class="presentation-frame"></iframe>
+         <iframe title="Análisis semántico en Pascal" src="assets/presentation/presentacion.html" class="presentation-frame"></iframe>
          
-         <!-- Botón flotante para interactuar con Pantalla Completa -->
          <button class="btn-fullscreen" onclick="toggleFullScreen()">
-            <span id="fs-icon">⛶</span> <span id="fs-text">Pantalla Completa</span>
+            <span id="fs-text">Pantalla completa</span>
          </button>
     </div>
 
     <?php include 'includes/footer.php'; ?>
 
-</div>
 
 <script>
 // --- CONTROL DE PANTALLA COMPLETA ---
 function toggleFullScreen() {
     var container = document.getElementById("pres-container");
     var btnText = document.getElementById("fs-text");
-    var btnIcon = document.getElementById("fs-icon");
 
     if (!document.fullscreenElement && !document.mozFullScreenElement && !document.webkitFullscreenElement && !document.msFullscreenElement) {
         // Ejecutar entrada a Fullscreen en el div contenedor
@@ -91,7 +55,6 @@ function toggleFullScreen() {
             container.webkitRequestFullscreen();
         }
         btnText.innerText = "Salir del modo pantalla completa";
-        btnIcon.innerText = "×";
     } else {
         // Ejecutar salida de Fullscreen local
         if (document.exitFullscreen) {
@@ -103,8 +66,7 @@ function toggleFullScreen() {
         } else if (document.webkitExitFullscreen) {
             document.webkitExitFullscreen();
         }
-        btnText.innerText = "Pantalla Completa";
-        btnIcon.innerText = "⛶";
+        btnText.innerText = "Pantalla completa";
     }
 }
 
@@ -112,10 +74,8 @@ function toggleFullScreen() {
 const events = ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'];
 events.forEach(event => document.addEventListener(event, function() {
     var btnText = document.getElementById("fs-text");
-    var btnIcon = document.getElementById("fs-icon");
     if (!document.fullscreenElement && !document.webkitIsFullScreen && !document.mozFullScreen && !document.msFullscreenElement) {
-        btnText.innerText = "Pantalla Completa";
-        btnIcon.innerText = "⛶";
+        btnText.innerText = "Pantalla completa";
     }
 }));
 </script>
