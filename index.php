@@ -216,7 +216,7 @@ function runAnalysis(string $source): array {
                     <li class="error-item <?= $error['severity'] ?>">
                         <div class="error-details">
                             <div class="error-msg"><?= htmlspecialchars($error['message']) ?></div>
-                            <div class="error-meta">Línea <?= $error['line'] ?> · <?= $error['type'] ?></div>
+                            <div class="error-meta">Línea <?= $error['line'] ?><br><?= $error['type'] ?></div>
                         </div>
                     </li>
                     <?php endforeach; ?>

@@ -4,11 +4,11 @@ Una instrucción puede respetar la sintaxis de Pascal y aun así asignar texto a
 
 [Analizar un programa en Pascal](https://analizador-semantico-de-pascal.onrender.com/)
 
+Tras un periodo de inactividad, Render puede tardar cerca de un minuto en iniciar la aplicación. Deja la pestaña abierta mientras carga.
+
 [![Editor de código Pascal](capturas/vista.png)](https://analizador-semantico-de-pascal.onrender.com/)
 
 [Ver el ejemplo en modo claro](capturas/modo-claro.png)
-
-Si el servicio lleva un tiempo inactivo, la primera carga puede tardar cerca de un minuto.
 
 ## Primera prueba
 
