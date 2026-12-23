@@ -180,8 +180,114 @@ nav {
   font-size: 16px;
   color: var(--muted);
 }
-button,
-input {
+button {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  padding: 6px;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+nav button, dialog button {
+  min-height: 44px;
+  padding: 0 10px;
+}
+#index {
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+#index::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 3px 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+dialog {
+  width: min(500px, 94vw);
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 14px;
+}
+#topics {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#topics button {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  text-align: left;
+  color: inherit;
+}
+#topics [aria-current] {
+  background: var(--code);
+  color: white;
+  font-weight: bold;
+}
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+@media print {
+  dialog[open] { display: none; }
+}
+.example button {
+  margin-top: 1em;
+}
+.tree h2 {
+  grid-column: 1/-1;
+}
+.tree svg {
+  grid-column: 2;
+  grid-row: 2/4;
+}
+svg {
+  width: 100%;
+  color: var(--accent);
+}
+.team {
+  font-size: 0.9em;
+  gap: 0.6em;
+}
+.team dt,
+.team dd {
+  padding: 0.42em 0;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  color: var(--muted);
+}
+button {
   font: inherit;
   color: var(--accent);
   background: none;
